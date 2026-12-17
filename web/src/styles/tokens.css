@@ -1,0 +1,186 @@
+/*
+ * KORA design tokens.
+ * Structure from the Outten & Golden base study (studio/references.md),
+ * identity from KORA's logo files; type and colour from round 2, option D (studio/decisions.md).
+ * Components use role tokens only, never palette values or raw numbers.
+ * Fluid values run from 375px to 1440px wide; both ends sit on the spacing scale.
+ */
+
+/* ---------- Brand palette (from Logos/*.svg) plus two warm tints ---------- */
+:root {
+  --kora-green: #46614b;
+  --kora-black: #2b2723;
+  --kora-offwhite: #faf8f4;   /* Paper */
+  --kora-lime: #f5ffdd;       /* text on green only, never a ground */
+  --kora-sand: #f3efe9;       /* tint: quiet sections */
+  --kora-stone: #e9e3da;      /* tint: cards and panels */
+}
+
+/* ---------- Roles per ground ----------
+ * Four grounds: light (Paper), sand, green, dark (Warm black).
+ * Any element with data-theme switches its subtree.
+ * Ratios are WCAG contrast against that ground.
+ */
+:root,
+[data-theme="light"] {
+  --surface: var(--kora-offwhite);
+  --surface-raised: var(--kora-stone);
+  --surface-sunken: var(--kora-sand);
+  --ink: var(--kora-black);          /* 13.97:1 */
+  --ink-body: #4a443e;               /*  9.05:1 */
+  --ink-muted: #6b625a;              /*  5.62:1 (4.68 on stone cards) */
+  --tone: #6b625a;                   /*  5.62:1, the muted end of a headline */
+  --line: #ddd6cb;                   /* decorative rule */
+  --line-strong: #8e877e;            /*  3.35:1, outline buttons and inputs */
+  --bullet: var(--kora-green);
+  --action: var(--kora-green);       /* fill 6.44:1 on ground */
+  --action-ink: var(--kora-lime);    /*  6.59:1 on fill, Ivo's move in KORA colours */
+  --action-hover: #3a5240;
+  --focus: var(--kora-green);
+  --logo: url("/brand/kora-lockup-black.svg");
+}
+
+[data-theme="sand"] {
+  --surface: var(--kora-sand);
+  --surface-raised: var(--kora-offwhite);
+  --surface-sunken: var(--kora-stone);
+  --ink: var(--kora-black);          /* 13.0:1 */
+  --ink-body: #4a443e;
+  --ink-muted: #6b625a;              /*  5.21:1 */
+  --tone: #6b625a;                   /*  5.21:1 */
+  --line: #ddd6cb;
+  --line-strong: #8e877e;            /*  3.13:1 */
+  --bullet: var(--kora-green);
+  --action: var(--kora-green);       /* fill 6.03:1 on ground */
+  --action-ink: var(--kora-lime);    /*  6.59:1 */
+  --action-hover: #3a5240;
+  --focus: var(--kora-green);
+  --logo: url("/brand/kora-lockup-black.svg");
+}
+
+[data-theme="green"] {
+  --surface: var(--kora-green);
+  --surface-raised: #506c55;
+  --surface-sunken: #3d5642;
+  --ink: var(--kora-offwhite);       /*  6.44:1 */
+  --ink-body: var(--kora-offwhite);
+  --ink-muted: #d6e0d2;              /*  5.03:1 */
+  --tone: #d6e0d2;                   /*  5.03:1 */
+  --line: #5f7a64;
+  --line-strong: #c9d4c4;            /*  4.46:1 */
+  --bullet: var(--kora-lime);
+  --action: var(--kora-offwhite);    /* fill 6.44:1 on ground */
+  --action-ink: var(--kora-black);   /* 13.97:1 on fill */
+  --action-hover: #ffffff;
+  --focus: var(--kora-lime);
+  --logo: url("/brand/kora-lockup-offwhite-on-green.svg");
+}
+
+[data-theme="dark"] {
+  --surface: var(--kora-black);
+  --surface-raised: #36312c;
+  --surface-sunken: #221f1b;
+  --ink: var(--kora-offwhite);       /* 13.97:1 */
+  --ink-body: #e6e1d9;
+  --ink-muted: #ada69e;              /*  6.16:1 */
+  --tone: #ada69e;                   /*  6.16:1 */
+  --line: #47413b;
+  --line-strong: #ada69e;            /*  6.16:1 */
+  --bullet: var(--kora-offwhite);
+  --action: var(--kora-offwhite);    /* fill 13.97:1 on ground */
+  --action-ink: var(--kora-black);
+  --action-hover: #ffffff;
+  --focus: var(--kora-offwhite);
+  --logo: url("/brand/kora-lockup-offwhite.svg");
+}
+
+/* ---------- Scale ---------- */
+:root {
+  /* Spacing scale: only these exist */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-56: 56px;
+  --space-80: 80px;
+  --space-120: 120px;
+  --space-160: 160px;
+
+  /* Layout (O&G: 16 columns, 1440 max, 30 margin, 25 gutter) */
+  --content-max: 1440px;
+  --columns: 16;
+  --page-margin: clamp(16px, 10.37px + 1.502vw, 32px);
+  --gutter: clamp(12px, 7.77px + 1.127vw, 24px);
+  --header-h: 80px;
+
+  /* Section rhythm (O&G: 120 / 160) */
+  --section-y: clamp(80px, 51.83px + 7.512vw, 160px);
+  --section-y-s: clamp(56px, 33.46px + 6.009vw, 120px);
+  --head-gap: var(--space-24);                              /* label to headline */
+  --head-space: clamp(40px, 25.92px + 3.756vw, 80px);       /* section head to content */
+  --block-gap: clamp(80px, 65.92px + 3.756vw, 120px);       /* between large blocks */
+  --hero-top: clamp(120px, 105.92px + 3.756vw, 160px);
+
+  /* Type families */
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;   /* every heading */
+  --serif-cut: "opsz" 18;  /* text optical size at every heading size: firmer, wider, like Tiempos Text on Ivo */
+  --font-sans: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif; /* text, labels, buttons */
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;               /* system page specs only */
+
+  /* Type scale (O&G proportions, floors for reading on phones) */
+  --fs-display-xl: clamp(40px, 27.32px + 3.38vw, 76px);   /* hero */
+  --fs-display-l: clamp(34px, 26.25px + 2.066vw, 56px);   /* feature over photo */
+  --fs-display-m: clamp(30px, 23.66px + 1.69vw, 48px);    /* statement / text flow */
+  --fs-heading-1: clamp(28px, 23.77px + 1.127vw, 40px);   /* section heading */
+  --fs-heading-2: clamp(24px, 21.18px + 0.751vw, 32px);   /* sub heading */
+  --fs-heading-3: clamp(20px, 18.59px + 0.376vw, 24px);   /* card title */
+  --fs-figure: clamp(36px, 31.77px + 1.127vw, 48px);      /* key figure */
+  --fs-body-l: clamp(18px, 17.3px + 0.188vw, 20px);
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-label: 13px;
+
+  --lh-display: 1.1;
+  --lh-heading: 1.15;
+  --lh-body: 1.55;
+  --ls-display: -0.01em;
+  --ls-heading: -0.01em;
+  --ls-label: 0.04em;
+
+  /* Shape */
+  --radius-sm: 2px;          /* buttons, inputs, pills (Ivo: 2) */
+  --radius-0: 0;             /* photos, tiles */
+  --radius-hero: 64px;       /* hero photo clip before it opens */
+  --border: 1px;
+
+  /* Controls */
+  --control-h: 48px;         /* O&G 50, on our scale */
+  --control-h-s: 32px;
+
+  /* Motion (O&G easing pair) */
+  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-reveal: cubic-bezier(0.625, 0.05, 0, 1);
+  --dur-fast: 150ms;
+  --dur-ui: 300ms;
+  --dur-panel: 400ms;
+  --dur-reveal: 750ms;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 64px;
+    --columns: 8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-ui: 0ms;
+    --dur-panel: 0ms;
+    --dur-reveal: 0ms;
+  }
+}

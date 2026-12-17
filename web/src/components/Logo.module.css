@@ -1,0 +1,6 @@
+.logo {
+  display: block;
+  height: 24px;
+  aspect-ratio: 464 / 103;
+  background: var(--logo) center / contain no-repeat;
+}

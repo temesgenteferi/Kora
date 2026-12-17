@@ -1,0 +1,23 @@
+.section {
+  padding-block: var(--section-y);
+}
+.wrap {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  display: grid;
+  gap: var(--head-gap);
+  justify-items: center;
+  text-align: center;
+}
+.title {
+  max-width: 21ch;
+}
+.actions {
+  margin-top: var(--space-32);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-16) var(--space-32);
+}

@@ -1,0 +1,30 @@
+.section {
+  padding-block: var(--section-y);
+}
+.wrap {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+.head {
+  display: grid;
+  gap: var(--head-gap);
+  max-width: 760px;
+  margin-bottom: var(--head-space);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+/* The reveal wrapper passes the card's four rows through, so rows line up across cards */
+.cell {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+}
+@media (max-width: 1023px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

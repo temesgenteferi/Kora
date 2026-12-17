@@ -1,0 +1,25 @@
+# KORA: what stays out of git (and so off the live site)
+
+# Stand-in photos: stock and social images used for local review only (studio/decisions.md)
+web/public/img/temp/
+# Review screenshots of other sites (mood board, type comparison)
+web/public/_review/
+studio/moodboard/
+# The user's direction images and source documents
+assets/Img/
+*.pdf
+
+# Build output and dependencies (web/.gitignore covers these too)
+node_modules/
+.next/
+out/
+
+# Local settings and secrets
+.env*
+!.env.example
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+
+# Not KORA material
+Logos/The Eye Clinic*

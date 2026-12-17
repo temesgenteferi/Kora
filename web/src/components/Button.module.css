@@ -1,0 +1,77 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: var(--control-h);
+  padding-inline: var(--space-24);
+  border: var(--border) solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui),
+    border-color var(--dur-ui) var(--ease-ui);
+}
+
+.small {
+  min-height: 40px;
+  padding-inline: var(--space-16);
+}
+
+.full {
+  width: 100%;
+}
+
+.filled {
+  background: var(--action);
+  color: var(--action-ink);
+}
+.filled:hover {
+  background: var(--action-hover);
+}
+
+.outline {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.outline:hover {
+  border-color: var(--ink);
+}
+
+/* Text link: no box; the rule under it draws in on hover */
+.link {
+  justify-content: flex-start;
+  min-height: var(--space-24);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+}
+.link .label {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size var(--dur-ui) var(--ease-ui);
+}
+.link:hover .label {
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+}
+
+.label {
+  display: inline-block;
+}
+
+.arrow {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform var(--dur-ui) var(--ease-ui);
+}
+.btn:hover .arrow {
+  transform: translateX(3px);
+}

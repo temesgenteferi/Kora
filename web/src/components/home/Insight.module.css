@@ -1,0 +1,45 @@
+.section {
+  position: relative;
+  display: grid;
+  min-height: min(92svh, 900px);
+  isolation: isolate;
+  overflow: hidden;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+/* Warm black rises from the bottom so text sits on a reliable ground */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(43 39 35 / 0.92) 0%, rgb(43 39 35 / 0.55) 45%, rgb(43 39 35 / 0.1) 100%);
+}
+.wrap {
+  align-self: end;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--section-y) var(--page-margin) var(--space-80);
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+.card {
+  grid-column: 1 / span 8;
+  display: grid;
+  gap: var(--head-gap);
+  justify-items: start;
+}
+.text {
+  max-width: 46ch;
+  margin-bottom: var(--space-16);
+  color: var(--ink-body);
+}
+@media (max-width: 1023px) {
+  .card {
+    grid-column: 1 / -1;
+  }
+}

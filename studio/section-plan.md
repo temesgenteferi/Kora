@@ -1,0 +1,76 @@
+# KORA: section plan
+
+Status: **confirmed** 2026-12-17 (user: "Let's start building"); first iteration built (step 7)
+
+Pages for launch: **Home** and **Contact** (brief). Every value comes from the approved system (`web/src/styles/tokens.css`).
+Each section has one job. "Ref" points to `studio/references.md`. "P#" is a photo slot; all photos are marked placeholders until the user's photos arrive, and no photo is used twice.
+
+Grounds: **Paper** (light), **Sand**, **Green**, **Warm black** (dark). Neighbours on the same ground share one gap.
+
+---
+
+## Site-wide
+
+| Part | Job | Ref | Content | Notes |
+|---|---|---|---|---|
+| Header | Find your way, book from anywhere | R2 | Logo · Practice, Approach, Offices, Contact · Menu · Book a consultation | Fixed 80px (64 phone); takes the ground of the section under it; on scroll down hides, on scroll up returns. |
+| Menu panel | All destinations in one view | R2 | Left: four typographic tiles on Stone (01 Practice, 02 How we work, 03 Team, 04 Offices), each with a one-line summary. Right: link columns (practice areas; Contact; offices with phone) | Wipes down from the top (400ms, reveal ease). **No photos**, so no photo repeats a section's. Under 1024 the header links live here. |
+| Booking panel | The fastest way to start | R3 | Three wide buttons: Book online (→ Contact form), Call Addis Ababa, Call Johannesburg. Right: office hours and response time | Same wipe. Phone numbers and hours are placeholders, marked. |
+| Footer | Close every page the same way | R17 | Logo, one-line positioning, link columns (Practice, Firm, Contact), both offices, legal line, © | Warm black. Sits under the closing section on Home; alone on Contact. |
+
+---
+
+## Home
+
+| # | Section | Ground | Job (one line) | Ref | Content | Component / motion | Photo |
+|---|---|---|---|---|---|---|---|
+| 1 | **Hero** | Paper | State the promise and offer the main action | R1, R7 | Pill: "Addis Ababa · Johannesburg". H1 display-xl, centred: "Legal insight *for confident business decisions.*" One line of support. Book a consultation + "Our practice" link | Centred hero. Photo below starts as an inset rounded frame (64px) and opens to full width over one screen of scroll (scrubbed, reduced motion shows it open) | **P1** · Addis Ababa business district or a meeting room with daylight, wide 16:9 |
+| 2 | **Statement** | Sand | Say who KORA is and why it's different, in one paragraph | R4 | display-m: "KORA is a strategic legal partner for businesses, corporations and investors… *and across the borders between them.*" | Text flow: words go from 30% to full ink as you scroll | none |
+| 3 | **Who we work with** | Paper | Let each reader see themselves | R10 | Three cards: Businesses, Investors, Institutions; 3 points each; "Discuss your matter" opens the booking panel | Card (subgrid rows). Cards rise in on entry (750ms, stagger 80ms) | none |
+| 4 | **Practice** | Green | Show the full range in one scan | R8, R9 | Sticky left: label, "Full-service counsel, *one team.*", short line. Right: six numbered rows (Corporate & commercial, Investment & market entry, Banking & finance, Employment, Regulatory & compliance, Disputes); each opens to three plain-language points | Numbered list; the row in view brightens, others stay muted (Quinn scroll); rows are `details` so they work without JS | none |
+| 5 | **How we work** | Paper | Show what working with KORA is like, step by step | R14, R18 | Head: "Clear advice *for complex markets.*" left; copy + Book right. Below: four tabs: 1 Consultation, 2 Scope and fee, 3 Advice, 4 Follow-through; each tab shows a short paragraph and a document-style preview card (what you receive at that step) | Harvey layout + tabs with a preview panel; tabs auto-advance every 6s until touched; arrow keys work | **P2** · wide image under the head: a working session, hands and documents, 16:7 |
+| 6 | **Team** | Paper | Put faces to the firm | R5 | Left: "People who read the detail, *so you can see the decision.*" + short firm story. Right: slider of partner portraits with name, role, practice | Text + portrait slider (drag, arrows, keys) | **P3, P4, P5** · partner portraits, 4:5. Names: "Partner name to come", marked |
+| 7 | **Insight** | Paper (full-bleed photo) | Show KORA thinks ahead | R6 | Full-bleed photo; bottom-left: label "Insight · placeholder", serif headline "Entering Ethiopia: *what changes in 2027*", "Read the guide" link | Feature banner; photo slow-scales 1.06 → 1 on entry | **P6** · Ethiopian industry or infrastructure, 21:9 |
+| 8 | **Offices** | Sand | Show where KORA is and how to reach each office | R11 | Intro line + two cards: Addis Ababa (head office), Johannesburg (South Africa office); each: photo, one line, "Get directions" | Office cards, photo inside the card | **P7** Addis Ababa, **P8** Johannesburg, 3:2 |
+| 9 | **FAQ** | Paper | Answer what stops people booking | R15 | 5 questions: What happens in a first consultation? How are fees set? Do you work across Ethiopia and South Africa? Which languages do you advise in? Is what I share confidential? Answers are drafts, marked | Accordion on native `details`, one open at a time | none |
+| 10 | **Closing** | Warm black | Ask for the consultation one last time | — | "Talk to us before the decision, *not after.*" Book a consultation + Our offices; both offices listed right | Closing section, then footer on the same ground | none |
+
+**Held until real content exists (brand rule 2):** client testimonial slider (R12), client story (R13), client logo strip (R16). They will be added as sections when real quotes and approved logos arrive; nothing is invented in their place.
+
+---
+
+## Contact
+
+| # | Section | Ground | Job (one line) | Ref | Content | Component / motion | Photo |
+|---|---|---|---|---|---|---|---|
+| 1 | **Page hero** | Paper | Confirm this is where you book | R1 (smaller) | Label "Contact". H1 display-l: "Book a consultation, *we reply within one working day.*" (response time placeholder, marked) | Page hero, left aligned | none |
+| 2 | **Booking form** | Paper, form on Stone | Collect what KORA needs to prepare | — | Form: name, company, email, phone, country, matter type (the six practices + "Not sure"), preferred office, message, consent. Side: "What happens next" in three short steps | Form with inline validation and a sent state; handler chosen at build (static-friendly) | none |
+| 3 | **Offices in detail** | Sand | Everything needed to call or visit | — | Two columns: address, phone, email, hours, "Open in Maps" per office. All placeholders, marked | Plain detail list, **no photos** (Home already shows the offices) | none |
+| 4 | Footer | Warm black | — | R17 | as site-wide | | |
+
+---
+
+## Duplicate check (whole site)
+
+- **Photos:** P1–P8 are each used once. Menu tiles and Contact offices use no photos.
+- **Headlines:** each used once. "Clear advice for complex markets" (How we work), "Talk to us before the decision" (closing, Home only), "Legal insight for confident business decisions" (hero only). The system-page samples are not part of the site.
+- **Offices:** Home shows them as photo cards (where and why); Contact as a detail list (how to reach). Different job, different form, different copy.
+- **Booking:** header button and closing section open the booking panel; the panel's "Book online" leads to the Contact form. One form on the site.
+- **Practice:** full list once (Home 4); the menu links into it, the form's select reuses the names only.
+
+## Photo slots
+
+| Slot | Where | Subject | Ratio | Focal point |
+|---|---|---|---|---|
+| P1 | Home hero | Addis Ababa business district or daylight meeting room | 16:9 | centre, phone: 60% 50% |
+| P2 | How we work | Working session, documents, hands | 16:7 | centre |
+| P3–P5 | Team | Partner portraits | 4:5 | face, top third |
+| P6 | Insight | Ethiopian industry or infrastructure | 21:9 | left third (text sits bottom-left) |
+| P7 | Offices | Addis Ababa | 3:2 | centre |
+| P8 | Offices | Johannesburg | 3:2 | centre |
+
+## Open questions
+
+1. Is a 2027 market-entry guide real or planned? If not, section 7 shows a marked placeholder topic.
+2. Response time and office hours for the booking panel and Contact page.
+3. Partner names, roles and portraits (P3–P5).

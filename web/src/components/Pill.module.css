@@ -1,0 +1,17 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h-s);
+  padding-inline: var(--space-12);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  line-height: 1;
+  color: var(--ink);
+  background: transparent;
+}
+
+.marked {
+  background: var(--surface-raised);
+  border-color: transparent;
+}

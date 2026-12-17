@@ -1,0 +1,36 @@
+import { Label } from "../Label";
+import { Headline } from "../Headline";
+import { Button } from "../Button";
+import { Photo } from "../Photo";
+import s from "./Insight.module.css";
+
+/**
+ * 7 · Insight (O&G R6). Full-bleed photo with one featured piece set on it.
+ * PLACEHOLDER: whether a real market-entry guide exists is an open question (section plan).
+ */
+export function Insight() {
+  return (
+    <section id="insight" data-theme="dark" data-ground="dark" className={s.section} aria-labelledby="insight-title">
+      <Photo
+        src="/img/temp/p6-insight.webp"
+        alt="A figure stands behind glass in soft light"
+        focus="50% 45%"
+        focusPhone="60% 45%"
+        className={s.photo}
+      />
+      <div className={s.shade} aria-hidden="true" />
+      <div className={s.wrap}>
+        <div className={s.card}>
+          <Label>Insight · Guide</Label>
+          <Headline id="insight-title" size="heading-1" lead="Entering the Ethiopian market:" tone="what to settle first." />
+          <p className={s.text}>
+            Licensing, structure, foreign exchange and staffing: the four questions to answer before you commit. Title and content are placeholders until the guide is confirmed.
+          </p>
+          <Button variant="outline" href="/contact" arrow>
+            Ask for the guide
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}

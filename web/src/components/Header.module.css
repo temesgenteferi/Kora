@@ -1,0 +1,148 @@
+.header {
+  height: var(--header-h);
+  background: var(--surface);
+  border-bottom: var(--border) solid var(--line);
+  z-index: 50;
+  transition:
+    transform var(--dur-panel) var(--ease-reveal),
+    background-color var(--dur-ui) var(--ease-ui),
+    border-color var(--dur-ui) var(--ease-ui);
+}
+
+/* Slides away on scroll down, returns on scroll up */
+.hidden {
+  transform: translateY(-100%);
+}
+
+.fixed {
+  position: sticky;
+  top: 0;
+}
+
+.inner {
+  height: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-24);
+}
+
+.logo {
+  height: 22px;
+}
+
+.home {
+  justify-self: start;
+  display: block;
+  padding-block: var(--space-8);
+}
+
+.nav ul {
+  display: flex;
+  gap: var(--space-32);
+}
+
+.nav a {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink);
+  padding-block: var(--space-8);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+  transition: background-size var(--dur-ui) var(--ease-ui);
+}
+.nav a:hover {
+  background-size: 100% 1px;
+}
+
+.actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.menu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 40px;
+  padding-inline: var(--space-12);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink);
+}
+.menu:hover {
+  background: var(--surface-sunken);
+}
+
+.bars {
+  position: relative;
+  width: 18px;
+  height: 8px;
+}
+.bars::before,
+.bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--dur-ui) var(--ease-ui), top var(--dur-ui) var(--ease-ui);
+}
+.bars::before { top: 0; }
+.bars::after { top: calc(100% - 1.5px); }
+
+/* Open menu: the two bars cross */
+[data-open="menu"] .bars::before { top: calc(50% - 0.75px); transform: rotate(45deg); }
+[data-open="menu"] .bars::after { top: calc(50% - 0.75px); transform: rotate(-45deg); }
+
+@media (max-width: 1023px) {
+  .nav {
+    display: none;
+  }
+  .inner {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.ctaShort {
+  display: none;
+}
+
+@media (max-width: 559px) {
+  .menuText {
+    display: none;
+  }
+  .inner {
+    gap: var(--space-12);
+  }
+  .actions {
+    gap: var(--space-8);
+  }
+  .cta {
+    padding-inline: var(--space-12);
+  }
+  .logo {
+    height: 18px;
+  }
+}
+
+/* Very narrow phones: the action keeps its place with a short label */
+@media (max-width: 359px) {
+  .ctaLong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .ctaShort {
+    display: inline;
+  }
+}

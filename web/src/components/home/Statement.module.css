@@ -1,0 +1,44 @@
+.section {
+  padding-block: var(--section-y);
+  --p: 0;
+}
+
+.wrap {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--head-gap);
+}
+
+.label {
+  grid-column: 2 / span 6;
+}
+
+.text {
+  grid-column: 2 / span 13;
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-display-m);
+  line-height: 1.2;
+  letter-spacing: var(--ls-display);
+  color: var(--ink);
+}
+
+/* Each word lights in turn: 30% until its turn, then full */
+.word {
+  opacity: clamp(0.3, calc(0.3 + (var(--p) * var(--n) - var(--i)) * 0.7), 1);
+  transition: opacity 120ms linear;
+}
+.tone {
+  color: var(--tone);
+}
+
+@media (max-width: 1023px) {
+  .label,
+  .text {
+    grid-column: 1 / -1;
+  }
+}

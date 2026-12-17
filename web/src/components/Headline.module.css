@@ -1,0 +1,33 @@
+/* Every heading: Source Serif 4 regular, upright, fixed at the text optical size (round 3, option 2) */
+.h {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-variation-settings: var(--serif-cut);
+  text-wrap: balance;
+}
+
+.display-xl,
+.display-l,
+.display-m {
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
+.display-xl { font-size: var(--fs-display-xl); }
+.display-l { font-size: var(--fs-display-l); }
+.display-m { font-size: var(--fs-display-m); line-height: 1.16; }
+
+.heading-1,
+.heading-2,
+.heading-3 {
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+.heading-1 { font-size: var(--fs-heading-1); }
+.heading-2 { font-size: var(--fs-heading-2); }
+.heading-3 { font-size: var(--fs-heading-3); line-height: 1.25; letter-spacing: 0; }
+
+/* The one accent: the end of the sentence drops to the muted tone */
+.tone {
+  color: var(--tone);
+}
