@@ -1,0 +1,14 @@
+// Cloudflare Workers config: serves the static export in out/ (no server code).
+// "name" must match the Worker's name in the Cloudflare dashboard.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kora",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // Unknown paths get out/404.html with a real 404 status
+    "not_found_handling": "404-page",
+    // /contact serves contact.html
+    "html_handling": "auto-trailing-slash"
+  }
+}

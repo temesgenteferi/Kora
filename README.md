@@ -14,13 +14,17 @@ npm install
 npm run dev
 ```
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers, static assets)
 
-| Setting | Value |
+The site is static: `web/wrangler.jsonc` tells Cloudflare to publish `web/out`.
+
+| Setting (Worker → Settings → Build) | Value |
 |---|---|
 | Root directory | `web` |
 | Build command | `npm run build` |
-| Output directory | `out` |
-| Variables | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_FORMSPREE_ID` (see `web/.env.example`) |
+| Deploy command | `npx wrangler deploy` |
+| Build variables | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_FORMSPREE_ID` (see `web/.env.example`) |
+
+The Worker's name in the dashboard must match `name` in `web/wrangler.jsonc`. Both variables are read at build time: after changing one, run a new build.
 
 Stand-in photos and review screenshots are kept out of git on purpose, so the live site shows "Photo to come" placeholders until the real photos are added to `web/public/img/`.

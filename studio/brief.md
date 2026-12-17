@@ -33,4 +33,4 @@ Placeholders, each marked as placeholder. No invented stats, testimonials or cre
 English only.
 
 ## Stack and hosting
-Next.js + TypeScript, App Router, CSS Modules on CSS tokens, static export. **Host: Cloudflare Pages** (root `web`, build `npm run build`, output `out`). **Booking form: Formspree** (set `NEXT_PUBLIC_FORMSPREE_ID`). Domain still to choose (`NEXT_PUBLIC_SITE_URL`).
+Next.js + TypeScript, App Router, CSS Modules on CSS tokens, static export. **Host: Cloudflare Workers with static assets** (root `web`, build `npm run build`, deploy `npx wrangler deploy`, config `web/wrangler.jsonc`). **Booking form: Formspree** (set `NEXT_PUBLIC_FORMSPREE_ID`). Domain still to choose (`NEXT_PUBLIC_SITE_URL`).

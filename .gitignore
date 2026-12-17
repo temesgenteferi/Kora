@@ -23,3 +23,6 @@ Thumbs.db
 
 # Not KORA material
 Logos/The Eye Clinic*
+
+# Wrangler local state
+.wrangler/
