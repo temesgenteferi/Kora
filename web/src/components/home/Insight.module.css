@@ -43,3 +43,9 @@
     grid-column: 1 / -1;
   }
 }
+/* Phones: text covers more of the photo, so the shade reaches higher */
+@media (max-width: 767px) {
+  .shade {
+    background: linear-gradient(to top, rgb(43 39 35 / 0.94) 0%, rgb(43 39 35 / 0.8) 60%, rgb(43 39 35 / 0.25) 100%);
+  }
+}

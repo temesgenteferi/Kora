@@ -12,10 +12,10 @@ export function Insight() {
   return (
     <section id="insight" data-theme="dark" data-ground="dark" className={s.section} aria-labelledby="insight-title">
       <Photo
-        src="/img/temp/p6-insight.webp"
-        alt="A figure stands behind glass in soft light"
-        focus="50% 45%"
-        focusPhone="60% 45%"
+        src="/img/p6-insight.webp"
+        alt="A long wood-panelled corridor striped with sunlight, one figure walking towards a bright doorway"
+        focus="60% 50%"
+        focusPhone="80% 50%"
         className={s.photo}
       />
       <div className={s.shade} aria-hidden="true" />

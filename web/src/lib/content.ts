@@ -36,7 +36,7 @@ export const offices = [
     city: "Addis Ababa",
     role: "Head office",
     line: "Close to the decisions that shape Ethiopian business.",
-    photo: "/img/temp/p7-addis.webp",
+    photo: "/img/p7-addis.webp",
     // PLACEHOLDER: real details from KORA
     address: "Address to come",
     phone: "Number to come",
@@ -48,7 +48,7 @@ export const offices = [
     city: "Johannesburg",
     role: "South Africa office",
     line: "For clients working across the Ethiopia and South Africa corridor.",
-    photo: "/img/temp/p8-johannesburg.webp",
+    photo: "/img/p8-johannesburg.webp",
     address: "Address to come",
     phone: "Number to come",
     email: "Email to come",

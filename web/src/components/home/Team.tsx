@@ -8,9 +8,9 @@ import s from "./Team.module.css";
 
 /** PLACEHOLDER: real partner names, roles and portraits from KORA (brand rule 2). */
 const people = [
-  { name: "Partner name", role: "Managing partner · Corporate & commercial", photo: "/img/temp/p3-team.webp", focus: "50% 35%" },
-  { name: "Partner name", role: "Partner · Investment & market entry", photo: "/img/temp/p4-team.webp", focus: "50% 30%" },
-  { name: "Partner name", role: "Partner · Disputes", photo: "/img/temp/p5-team.webp", focus: "50% 35%" },
+  { name: "Partner name", role: "Managing partner · Corporate & commercial", photo: "/img/p3-team.webp", focus: "50% 35%" },
+  { name: "Partner name", role: "Partner · Investment & market entry", photo: "/img/p4-team.webp", focus: "50% 30%" },
+  { name: "Partner name", role: "Partner · Disputes", photo: "/img/p5-team.webp", focus: "50% 35%" },
 ];
 
 /** 6 · Team (O&G R5). Portrait slider: drag or swipe on touch, arrows on desktop; native scroll-snap underneath. */
@@ -56,7 +56,7 @@ export function Team() {
       <ul ref={track} className={s.track} onScroll={onScroll} aria-label="Partners">
         {people.map((p, i) => (
           <li key={i} className={s.person}>
-            <Photo src={p.photo} alt={`Portrait placeholder for ${p.role}`} focus={p.focus} className={s.portrait} />
+            <Photo src={p.photo} alt={`Generated stand-in portrait for ${p.role}`} focus={p.focus} className={s.portrait} standIn />
             <p className={s.name}>{p.name}</p>
             <p className={s.role}>{p.role}</p>
           </li>

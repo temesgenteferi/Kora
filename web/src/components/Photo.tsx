@@ -13,16 +13,17 @@ type Props = {
   focusPhone?: string;
   className?: string;
   priority?: boolean;
+  /** Tag the photo as a generated stand-in (e.g. team portraits until the real shoot; brand rule 2) */
+  standIn?: boolean;
 };
 
 /**
  * A photo sized by its slot (the parent sets the ratio).
- * Images from /img/temp/ are local stand-ins from the direction board: they are kept out of git, so the
- * live site never shows them. They carry a "Stand-in photo" tag locally; where the file is missing
- * (any deployed build) the slot shows a labelled "Photo to come" placeholder instead.
+ * Photos live in /img/ (cropped from assets/generated/ per slot). `standIn` adds a small tag for images
+ * that must not pass as real (team portraits until the real shoot). If a file is missing the slot shows
+ * a labelled "Photo to come" placeholder instead.
  */
-export function Photo({ src, alt, focus = "50% 50%", focusPhone, className, priority }: Props) {
-  const temp = src.includes("/img/temp/");
+export function Photo({ src, alt, focus = "50% 50%", focusPhone, className, priority, standIn }: Props) {
   const [missing, setMissing] = useState(false);
   const img = useRef<HTMLImageElement>(null);
 
@@ -49,7 +50,7 @@ export function Photo({ src, alt, focus = "50% 50%", focusPhone, className, prio
           style={{ ["--focus" as string]: focus, ["--focus-phone" as string]: focusPhone ?? focus }}
         />
       )}
-      {temp && !missing ? <span className={s.tag}>Stand-in photo</span> : null}
+      {standIn && !missing ? <span className={s.tag}>Generated stand-in</span> : null}
     </span>
   );
 }

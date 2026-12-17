@@ -92,7 +92,7 @@ export function Approach() {
 
         <Reveal className={s.photoWrap}>
           <Photo
-            src="/img/temp/p2-approach.webp"
+            src="/img/p2-approach.webp"
             alt="A client listens closely during a meeting, seen past a colleague's shoulder"
             focus="50% 40%"
             className={s.photo}

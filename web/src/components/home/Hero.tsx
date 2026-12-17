@@ -42,7 +42,7 @@ export function Hero() {
         <div className={s.sticky}>
           <div className={s.frame}>
             <Photo
-              src="/img/temp/p1-hero.webp"
+              src="/img/p1-hero.webp"
               alt="A professional walks through a band of late sun beside a modern office building"
               focus="50% 55%"
               focusPhone="45% 55%"
