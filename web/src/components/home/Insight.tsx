@@ -24,7 +24,7 @@ export function Insight() {
           <Label>Insight · Guide</Label>
           <Headline id="insight-title" size="heading-1" lead="Entering the Ethiopian market:" tone="what to settle first." />
           <p className={s.text}>
-            Licensing, structure, foreign exchange and staffing: the four questions to answer before you commit. Title and content are placeholders until the guide is confirmed.
+            Licensing, structure, foreign exchange and staffing: the four questions to answer before you commit, in a short guide written for investors and boards.
           </p>
           <Button variant="outline" href="/contact" arrow>
             Ask for the guide

@@ -4,14 +4,10 @@ import { useRef, useState } from "react";
 import { Label } from "../Label";
 import { Headline } from "../Headline";
 import { Photo } from "../Photo";
+import { BookButton } from "../site/BookButton";
+import { team } from "@/lib/content";
 import s from "./Team.module.css";
 
-/** PLACEHOLDER: real partner names, roles and portraits from KORA (brand rule 2). */
-const people = [
-  { name: "Partner name", role: "Managing partner · Corporate & commercial", photo: "/img/p3-team.webp", focus: "50% 35%" },
-  { name: "Partner name", role: "Partner · Investment & market entry", photo: "/img/p4-team.webp", focus: "50% 30%" },
-  { name: "Partner name", role: "Partner · Disputes", photo: "/img/p5-team.webp", focus: "50% 35%" },
-];
 
 /** 6 · Team (O&G R5). Portrait slider: drag or swipe on touch, arrows on desktop; native scroll-snap underneath. */
 export function Team() {
@@ -54,16 +50,22 @@ export function Team() {
         </div>
       </div>
       <ul ref={track} className={s.track} onScroll={onScroll} aria-label="Partners">
-        {people.map((p, i) => (
-          <li key={i} className={s.person}>
-            <Photo src={p.photo} alt={`Generated stand-in portrait for ${p.role}`} focus={p.focus} className={s.portrait} standIn />
+        {team.map((p) => (
+          <li key={p.name} className={s.person}>
+            <Photo src={p.photo} alt={`Portrait of ${p.name}, ${p.role}`} focus={p.focus} className={s.portrait} standIn />
             <p className={s.name}>{p.name}</p>
-            <p className={s.role}>{p.role}</p>
+            <p className={s.role}>
+              {p.role} · {p.practice}
+            </p>
+            <p className={s.line}>{p.line}</p>
           </li>
         ))}
         <li className={`${s.person} ${s.join}`}>
-          <p className={s.joinTitle}>Names and portraits of the KORA team will appear here.</p>
-          <p className={s.role}>Placeholder until the team shoot</p>
+          <p className={s.joinTitle}>Every matter is led by a partner, from the first call.</p>
+          <p className={s.joinText}>Tell us what you are deciding and we will match you with the right lead.</p>
+          <BookButton variant="text" arrow>
+            Book a consultation
+          </BookButton>
         </li>
       </ul>
     </section>
