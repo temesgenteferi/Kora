@@ -18,6 +18,8 @@ const host = new URL(site.url).hostname;
 export const practices = [
   {
     slug: "corporate-commercial",
+    for: ["Businesses", "Investors"],
+    related: ["investment-market-entry", "employment"],
     name: "Corporate & commercial",
     points: ["Company formation, governance and restructuring", "Commercial contracts that hold up when tested", "Joint ventures and shareholder agreements"],
     summary: "Company structure, contracts and governance that hold up when tested.",
@@ -40,6 +42,8 @@ export const practices = [
   },
   {
     slug: "investment-market-entry",
+    for: ["Investors", "Businesses"],
+    related: ["corporate-commercial", "banking-finance"],
     name: "Investment & market entry",
     points: ["Licensing and investment permits", "Choosing the right structure to enter", "Due diligence before you commit"],
     summary: "Licences, structure and the questions to settle before you commit.",
@@ -62,6 +66,8 @@ export const practices = [
   },
   {
     slug: "banking-finance",
+    for: ["Investors", "Institutions"],
+    related: ["investment-market-entry", "regulatory-compliance"],
     name: "Banking & finance",
     points: ["Lending and security", "Foreign exchange and repatriation questions", "Financing for projects and growth"],
     summary: "Lending, security and foreign exchange, structured for the deal.",
@@ -84,6 +90,8 @@ export const practices = [
   },
   {
     slug: "employment",
+    for: ["Businesses", "Institutions"],
+    related: ["corporate-commercial", "disputes"],
     name: "Employment",
     points: ["Contracts, policies and workplace rules", "Expatriate staff and work permits", "Restructuring and disputes with staff"],
     summary: "Contracts, policies and people decisions, handled early.",
@@ -106,6 +114,8 @@ export const practices = [
   },
   {
     slug: "regulatory-compliance",
+    for: ["Institutions", "Businesses"],
+    related: ["banking-finance", "investment-market-entry"],
     name: "Regulatory & compliance",
     points: ["Sector rules explained for your business", "Compliance reviews and fixes", "Dealing with regulators"],
     summary: "Sector rules explained, and compliance that fits how you work.",
@@ -128,6 +138,8 @@ export const practices = [
   },
   {
     slug: "disputes",
+    for: ["Businesses", "Investors", "Institutions"],
+    related: ["corporate-commercial", "employment"],
     name: "Disputes",
     points: ["Early advice to avoid a dispute", "Negotiation and settlement", "Litigation and arbitration"],
     summary: "Early advice, negotiation and, where needed, court or arbitration.",
@@ -151,6 +163,51 @@ export const practices = [
 ] as const;
 
 export type Practice = (typeof practices)[number];
+export const audiences = ["Businesses", "Investors", "Institutions"] as const;
+
+/**
+ * Practice overview, "Where practices meet": common decisions and the areas each one touches.
+ * Describes kinds of work, never results (brand rule 2).
+ */
+export const decisions = [
+  {
+    title: "Entering Ethiopia",
+    line: "A market entry is four kinds of law at once.",
+    steps: [
+      { slug: "investment-market-entry", d: "Confirm the sector is open to you, and on what terms." },
+      { slug: "corporate-commercial", d: "Choose and register the vehicle, and set its governance." },
+      { slug: "banking-finance", d: "Register the capital so profits can leave the country later." },
+      { slug: "employment", d: "Hire locally, and secure permits for the managers you bring." },
+    ],
+  },
+  {
+    title: "Raising finance",
+    line: "The term sheet is the start, not the deal.",
+    steps: [
+      { slug: "banking-finance", d: "Negotiate the facility and the security behind it." },
+      { slug: "corporate-commercial", d: "Board and shareholder approvals the lender will ask for." },
+      { slug: "regulatory-compliance", d: "Central bank approvals for foreign-currency borrowing." },
+    ],
+  },
+  {
+    title: "Restructuring the business",
+    line: "A new structure changes contracts, people and licences.",
+    steps: [
+      { slug: "corporate-commercial", d: "Move assets, contracts and shareholdings to the new structure." },
+      { slug: "employment", d: "Transfer or reorganise staff lawfully and fairly." },
+      { slug: "regulatory-compliance", d: "Check every licence still holds after the change." },
+    ],
+  },
+  {
+    title: "A partner or deal goes wrong",
+    line: "What you do in the first week shapes the outcome.",
+    steps: [
+      { slug: "disputes", d: "An honest view of where you stand, and the options." },
+      { slug: "corporate-commercial", d: "What the contract and the shareholder agreement actually say." },
+      { slug: "banking-finance", d: "Whether security or guarantees can be called on." },
+    ],
+  },
+] as const;
 export const practiceHref = (p: Practice) => `/practice/${p.slug}`;
 
 export const offices = [

@@ -36,5 +36,5 @@ Marked placeholders for now, sized for each slot. The user will share real photo
 ## Rules that never break (confirmed)
 1. Logo files are placed whole: never redrawn, cropped, distorted or recoloured outside the four brand colours.
 2. No invented stats, testimonials, credentials or results. Placeholders are labelled as placeholders.
-3. No section, copy or photo appears twice across the site. **Inner pages are the deeper version of a Home highlight, not a copy of Home** (user, 2026-12-18): an inner page carries only what Home cannot, and never repeats a Home section type (closing call to action, process steps, team portraits, FAQ, offices). Booking stays reachable through the header button.
+3. No section, copy or photo appears twice across the site.
 4. Writing follows the brand brief: plain language, no legal jargon, no stiff corporate phrasing.

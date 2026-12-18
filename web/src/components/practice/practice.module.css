@@ -1,0 +1,695 @@
+/* Practice pages (v2). Shared by /practice, /practice/[slug] and the practice components. Tokens only. */
+.wrap {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.num {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+.serif {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+}
+
+/* =========================================================
+   Overview · 1 · Split hero (O&G Issues)
+   ========================================================= */
+.splitHero {
+  padding-top: calc(var(--header-h) + var(--space-40));
+  padding-bottom: var(--space-80);
+}
+.splitHero .grid {
+  align-items: end;
+  row-gap: var(--space-56);
+}
+.splitHead {
+  grid-column: 1 / span 8;
+  display: grid;
+  gap: var(--head-gap);
+  padding-bottom: var(--space-24);
+}
+.splitTitle {
+  max-width: 17ch;
+  text-wrap: balance;
+}
+.splitLede {
+  max-width: 40ch;
+  margin-top: var(--space-8);
+  font-size: var(--fs-body-l);
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+.splitPhoto {
+  grid-column: 10 / -1;
+  aspect-ratio: 4 / 5;
+}
+
+/* =========================================================
+   Overview · 2 · Practice index (O&G Issues grid)
+   ========================================================= */
+.indexSection {
+  padding-bottom: var(--section-y);
+}
+.index {
+  display: grid;
+  gap: var(--space-24);
+}
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-block: var(--space-24);
+  border-top: var(--border) solid var(--line);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.filter {
+  min-height: var(--control-h-s);
+  padding-inline: var(--space-16);
+  border: var(--border) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  color: var(--ink);
+  transition:
+    background-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui),
+    border-color var(--dur-ui) var(--ease-ui);
+}
+.filter:hover {
+  border-color: var(--ink);
+}
+.filter[aria-pressed="true"] {
+  background: var(--kora-green);
+  border-color: var(--kora-green);
+  color: var(--kora-offwhite);
+}
+.count {
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(300px, auto);
+  gap: var(--gutter);
+}
+/* Slot 0 is a tall photo tile; slot 5 is a wide photo tile; the route tile closes the grid */
+.tile[data-slot="0"] {
+  grid-row: span 2;
+}
+.tile[data-slot="5"] {
+  grid-column: 2 / span 2;
+}
+.routeTile {
+  grid-column: 1;
+  grid-row: 3;
+}
+.tile {
+  position: relative;
+  background: var(--surface-raised);
+  transition: opacity var(--dur-reveal) var(--ease-reveal);
+}
+.tile[data-dim="true"] {
+  opacity: 0.28;
+}
+.tileLink,
+.routeTile {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-24);
+  height: 100%;
+  padding: var(--space-24);
+  color: var(--ink);
+  overflow: hidden;
+}
+.routeTile {
+  background: var(--surface);
+  justify-items: start;
+}
+.tileTop {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+.tileFor {
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: right;
+}
+.tileBody {
+  position: relative;
+  align-self: end;
+  display: grid;
+  gap: var(--space-12);
+}
+.tileName {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-heading-2);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.tileSummary {
+  max-width: 36ch;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+.tileArrow {
+  position: relative;
+  justify-self: end;
+  width: 20px;
+  height: 20px;
+  transition: transform var(--dur-ui) var(--ease-ui);
+}
+.tileLink:hover .tileArrow,
+.tileLink:focus-visible .tileArrow {
+  transform: translateX(6px);
+}
+.tile:not(.photoTile):not(.routeTile) {
+  transition:
+    opacity var(--dur-reveal) var(--ease-reveal),
+    background-color var(--dur-ui) var(--ease-ui);
+}
+.tile:not(.photoTile):not(.routeTile):hover {
+  background: var(--kora-sand);
+}
+
+/* Photo tiles: text over the photo, on a warm shade (O&G tiles) */
+.photoTile .tileLink {
+  color: var(--kora-offwhite);
+}
+.tilePhoto {
+  position: absolute;
+  inset: 0;
+  transition: transform 1.2s var(--ease-reveal);
+}
+.photoTile .tileLink:hover .tilePhoto {
+  transform: scale(1.04);
+}
+.tileShade {
+  position: absolute;
+  inset: 0;
+  /* Measured on real pixels: every label at least 5:1 over the brightest part of either photo */
+  background: linear-gradient(to bottom, rgb(43 39 35 / 0.85) 0%, rgb(43 39 35 / 0.6) 30%, rgb(43 39 35 / 0.7) 55%, rgb(43 39 35 / 0.94) 100%);
+}
+.photoTile .tileFor,
+.photoTile .num,
+.photoTile .tileNum {
+  color: #e6e1d9;
+}
+.photoTile .tileSummary {
+  color: #e6e1d9;
+}
+.tileNum {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   Overview · 3 · Where practices meet (green)
+   ========================================================= */
+.meet {
+  padding-block: var(--section-y);
+}
+.meetHead {
+  display: grid;
+  gap: var(--head-gap);
+  max-width: 760px;
+  margin-bottom: var(--head-space);
+}
+.map {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--space-40);
+  align-items: start;
+}
+.mapTabs {
+  grid-column: 1 / span 6;
+  display: grid;
+  border-top: var(--border) solid var(--line);
+}
+.mapTab {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--space-40) 1fr;
+  align-items: baseline;
+  padding-block: var(--space-24);
+  border-bottom: var(--border) solid var(--line);
+  text-align: left;
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-heading-3);
+  line-height: 1.25;
+  color: var(--ink-muted);
+  transition: color var(--dur-ui) var(--ease-ui);
+}
+.mapTab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--kora-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-reveal) var(--ease-reveal);
+}
+.mapTab[aria-selected="true"],
+.mapTab:hover {
+  color: var(--ink);
+}
+.mapTab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+.mapPanel {
+  grid-column: 8 / -1;
+  display: grid;
+  gap: var(--space-40);
+}
+.mapLine {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-display-m);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  animation: rise var(--dur-reveal) var(--ease-reveal) both;
+}
+.mapSteps {
+  border-top: var(--border) solid var(--line);
+}
+.mapSteps li {
+  display: grid;
+  grid-template-columns: var(--space-40) minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: var(--gutter);
+  row-gap: var(--space-8);
+  align-items: baseline;
+  padding-block: var(--space-24);
+  border-bottom: var(--border) solid var(--line);
+  animation: rise var(--dur-reveal) var(--ease-reveal) both;
+  animation-delay: calc(80ms + var(--n) * 70ms);
+}
+.mapPractice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-heading-3);
+  line-height: 1.25;
+  color: var(--ink);
+}
+.mapPractice svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  transition: transform var(--dur-ui) var(--ease-ui);
+}
+.mapPractice:hover svg,
+.mapPractice:focus-visible svg {
+  transform: translateX(4px);
+}
+.mapText {
+  color: var(--ink-body);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* =========================================================
+   Detail · 1 · Title hero (O&G issue page)
+   ========================================================= */
+.titleHero {
+  padding-top: var(--hero-top);
+  padding-bottom: var(--space-120);
+  text-align: center;
+}
+.titleHero .wrap {
+  display: grid;
+  justify-items: center;
+  gap: var(--head-gap);
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.crumbs a {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+}
+.crumbs a:hover {
+  color: var(--ink);
+}
+.bigTitle {
+  max-width: 16ch;
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-weight: 400;
+  font-size: clamp(44px, 28.5px + 4.13vw, 88px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.titleSummary {
+  max-width: 44ch;
+  font-size: var(--fs-body-l);
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+/* =========================================================
+   Detail · 2 · Advice + sticky aside (O&G article, Quinn rows)
+   ========================================================= */
+.advice {
+  padding-block: var(--section-y);
+}
+.advice .grid {
+  align-items: start;
+}
+.article {
+  grid-column: 1 / span 10;
+  display: grid;
+  gap: var(--head-space);
+}
+.intro {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-heading-1);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.articleBlock {
+  display: grid;
+  gap: var(--space-24);
+}
+.rows {
+  border-top: var(--border) solid var(--line);
+}
+.row {
+  display: grid;
+  grid-template-columns: var(--space-56) minmax(0, 4fr) minmax(0, 5fr);
+  column-gap: var(--gutter);
+  row-gap: var(--space-8);
+  align-items: baseline;
+  padding-block: var(--space-32);
+  border-bottom: var(--border) solid var(--line);
+}
+.rowTitle {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-heading-2);
+  line-height: 1.2;
+  color: var(--ink-muted);
+  transition: color var(--dur-reveal) var(--ease-reveal);
+}
+.rowText {
+  color: var(--ink-muted);
+  transition: color var(--dur-reveal) var(--ease-reveal);
+}
+.row[data-active="true"] .rowTitle {
+  color: var(--ink);
+}
+.row[data-active="true"] .rowText {
+  color: var(--ink-body);
+}
+
+.aside {
+  grid-column: 12 / -1;
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-24));
+  display: grid;
+  gap: var(--space-24);
+  padding: var(--space-32) var(--space-24) var(--space-24);
+  background: var(--surface-raised);
+}
+.facts {
+  margin: 0;
+  border-top: var(--border) solid var(--line);
+}
+.facts div {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-16);
+  border-bottom: var(--border) solid var(--line);
+}
+.facts dt {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.facts dd {
+  margin: 0;
+  color: var(--ink);
+}
+.factName {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-heading-3);
+  line-height: 1.25;
+}
+.factSub {
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   Detail · 3 · Is this your question? (dark slider)
+   ========================================================= */
+.ask {
+  padding-block: var(--section-y);
+}
+.ask .grid {
+  row-gap: var(--head-space);
+}
+.askHead {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: var(--head-gap);
+  align-content: start;
+}
+.slider {
+  grid-column: 7 / -1;
+  display: grid;
+  gap: var(--space-40);
+  justify-items: start;
+}
+.sliderTop {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-16);
+}
+.counter {
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.counter span {
+  color: var(--ink-muted);
+}
+.arrows {
+  display: flex;
+  gap: var(--space-8);
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: var(--control-h);
+  height: var(--control-h);
+  border: var(--border) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  transition: border-color var(--dur-ui) var(--ease-ui);
+}
+.arrow svg {
+  width: 16px;
+  height: 16px;
+}
+.arrow:hover {
+  border-color: var(--ink);
+}
+.question {
+  min-height: calc(3 * 1.15em);
+  max-width: 22ch;
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-display-m);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  animation: rise var(--dur-reveal) var(--ease-reveal) both;
+}
+.progress {
+  width: 100%;
+  display: grid;
+  grid-auto-flow: column;
+  gap: var(--space-8);
+}
+.progress span {
+  height: 2px;
+  background: var(--line);
+  transition: background-color var(--dur-reveal) var(--ease-reveal);
+}
+.progress span[data-on="true"] {
+  background: var(--ink);
+}
+
+/* =========================================================
+   Detail · 4 · Often paired with (O&G related issues)
+   ========================================================= */
+.paired {
+  padding-block: var(--section-y);
+}
+.pairedHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-24);
+  margin-bottom: var(--head-space);
+}
+.pairedHead > div {
+  display: grid;
+  gap: var(--head-gap);
+}
+.pairedGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.pairedGrid .tile {
+  min-height: 320px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapLine,
+  .mapSteps li,
+  .question {
+    animation: none;
+  }
+  .tilePhoto {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   Tablet
+   ========================================================= */
+@media (max-width: 1023px) {
+  .splitHead,
+  .splitPhoto,
+  .mapTabs,
+  .mapPanel,
+  .article,
+  .aside,
+  .askHead,
+  .slider {
+    grid-column: 1 / -1;
+  }
+  .splitPhoto {
+    aspect-ratio: 16 / 10;
+  }
+  .aside {
+    position: static;
+    margin-top: var(--head-space);
+  }
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tile[data-slot="0"] {
+    grid-row: span 2;
+  }
+  .tile[data-slot="5"],
+  .routeTile {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .tile[data-slot="5"] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================================
+   Phone
+   ========================================================= */
+@media (max-width: 767px) {
+  .bento,
+  .pairedGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+  .tile[data-slot="0"] {
+    grid-row: auto;
+  }
+  .tileLink,
+  .routeTile {
+    min-height: 260px;
+  }
+  .photoTile .tileLink {
+    min-height: 380px;
+  }
+  .mapSteps li,
+  .row {
+    grid-template-columns: var(--space-40) minmax(0, 1fr);
+  }
+  .mapSteps li > :last-child,
+  .row > :last-child {
+    grid-column: 2;
+  }
+  .filterBar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

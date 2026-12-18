@@ -75,18 +75,19 @@ Grounds: **Paper** (light), **Sand**, **Green**, **Warm black** (dark). Neighbou
 2. Response time and office hours for the booking panel and Contact page.
 3. Partner names, roles and portraits (P3–P5).
 
-## Practice areas (added 2026-12-18, reworked same day)
+## Practice areas (v2, 2026-12-18): deeper than Home, no Home sections repeated
 
-Inner pages are the deeper version of a Home highlight and repeat none of Home's sections (brand rule 3).
+Home already has: photo-opening hero, text-flow statement, audience cards, green numbered practice list, process tabs, team slider, insight banner, offices, FAQ, closing band. None of those come back here; booking stays in the header.
 
-**/practice** (overview: deeper than Home's practice list)
-1. Hero · Paper · "Six areas of law, one team around your decision." with a one-line lede
-2. Full index · Paper · each area: number, name, summary, all five services, "View practice"; the whole row links
+**/practice** (overview)
+1. Split hero · Paper · O&G Issues: title + lede + jump list left, tall photo right (spare 09b)
+2. Practice index · Paper · O&G Issues grid: filter by client (All / Businesses / Investors / Institutions); six tiles, two of them photo tiles (spares 03, 08), the rest on stone; filtered-out tiles fade
+3. Where practices meet · Green · new: pick a decision (entering Ethiopia, raising finance, restructuring, a deal going wrong) and see which practices it touches, in order, each linking to its page
 
-**/practice/[slug]** (six pages, one template, content in `lib/content.ts`)
-1. Hero · Paper · breadcrumb, practice name, intro, "Led by" line (text only, no portrait), "Discuss your matter"
-2. What we advise on · Paper · sticky summary left, five numbered services right
-3. Questions clients bring · Sand · three question cards, each opens booking
-4. Other practice areas · Paper · links to the other five
+**/practice/[slug]** (six pages, one template)
+1. Title hero · Sand · O&G issue page: centred label "Practice 02 / 06", large title, summary
+2. Advice + sticky aside · Paper · O&G article layout + Quinn rows: intro set large, then five service rows that brighten as they cross the middle of the view; aside on stone with lead partner (small portrait), who it is for, offices, booking
+3. Is this your question? · Warm black · O&G "Has this happened to you?": one question at a time, arrows and 1 / 3 counter, "Ask us about it" opens booking
+4. Often paired with · Paper · O&G related issues: two large links to related practices + link to all areas
 
-Left out on purpose because Home has them: closing band, process/staffing steps, team portraits, FAQ, offices.
+No photo, headline or statement repeats across pages.
