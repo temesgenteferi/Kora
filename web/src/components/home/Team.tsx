@@ -52,7 +52,7 @@ export function Team() {
       <ul ref={track} className={s.track} onScroll={onScroll} aria-label="Partners">
         {team.map((p) => (
           <li key={p.name} className={s.person}>
-            <Photo src={p.photo} alt={`Portrait of ${p.name}, ${p.role}`} focus={p.focus} className={s.portrait} standIn />
+            <Photo src={p.photo} alt={`Portrait of ${p.name}, ${p.role}`} focus={p.focus} className={s.portrait} />
             <p className={s.name}>{p.name}</p>
             <p className={s.role}>
               {p.role} · {p.practice}
