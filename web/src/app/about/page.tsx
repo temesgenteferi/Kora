@@ -5,10 +5,10 @@ import { Footer } from "@/components/site/Footer";
 import { CtaCard } from "@/components/site/CtaCard";
 import { Label } from "@/components/Label";
 import { Headline } from "@/components/Headline";
-import { EssenceTerms } from "@/components/about/EssenceTerms";
+import { Photo } from "@/components/Photo";
 import { Pillars } from "@/components/about/Pillars";
 import { Corridor } from "@/components/about/Corridor";
-import { Contrasts } from "@/components/about/Contrasts";
+import { Working } from "@/components/about/Working";
 import s from "@/components/about/about.module.css";
 
 export const metadata: Metadata = {
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 
 /**
  * About. The deeper version of Home's statement, with none of Home's sections repeated:
- * essence hero with the terms that fade to one decision, the four pillars, the two-city corridor, what working with KORA
- * is like, and the page's own call to action.
+ * the statement hero with one wide photo, the four pillars, the two cities as four figures, what working with KORA is like
+ * (sticky heading beside a numbered list), and the page's own call to action. Layout after Harvey's company page.
  */
 export default function About() {
   return (
@@ -44,7 +44,10 @@ export default function About() {
                 complexity, manage risk and decide with confidence.
               </p>
             </div>
-            <EssenceTerms />
+            {/* Stand-in: this photo is also on Home. Replace with the About hero photo (studio/photo-prompts.md) before launch. */}
+            <div className={s.heroPhoto}>
+              <Photo src="/img/p2-approach.webp" alt="" focus="50% 45%" focusPhone="50% 40%" className={s.fill} />
+            </div>
           </div>
         </section>
 
@@ -80,12 +83,12 @@ export default function About() {
         </section>
 
         <section data-theme="light" data-ground="light" className={s.section} aria-labelledby="working-title">
-          <div className={s.wrap}>
-            <div className={s.head}>
+          <div className={`${s.wrap} ${s.grid}`}>
+            <div className={`${s.head} ${s.stickyHead}`}>
               <Label>Working with us</Label>
               <Headline id="working-title" size="display-m" lead="Less to read." tone="More to act on." />
             </div>
-            <Contrasts />
+            <Working />
           </div>
         </section>
 

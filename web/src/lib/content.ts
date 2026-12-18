@@ -312,25 +312,12 @@ export const about = {
       practice: "We look past the signing to the licence renewal, the next round and the exit.",
     },
   ],
-  cities: [
-    {
-      city: "Addis Ababa",
-      coords: "09.03° N · 38.74° E",
-      role: "Head office",
-      leads: "Ethiopian law, market entry, licensing and the regulators.",
-    },
-    {
-      city: "Johannesburg",
-      coords: "26.20° S · 28.04° E",
-      role: "South Africa office",
-      leads: "Regional investors, finance and deals heading into Ethiopia.",
-    },
-  ],
   /** Real geography: great-circle distance between the two cities, and EAT (UTC+3) against SAST (UTC+2) */
-  facts: [
-    { value: "4,085 km", label: "between the two offices" },
-    { value: "1 hour", label: "apart, East Africa and South Africa time" },
-    { value: "1 partner", label: "leads each matter, wherever it sits" },
+  figures: [
+    { value: "2 offices", text: "Addis Ababa, the head office, and Johannesburg, the South Africa office." },
+    { value: "4,085 km", text: "between them, worked as one file rather than two." },
+    { value: "1 hour", text: "apart, East Africa time and South Africa time, so the working day is shared." },
+    { value: "1 partner", text: "leads each matter from the first call, wherever the work sits." },
   ],
   contrasts: [
     { instead: "A memo listing every possible risk", kora: "The risks that matter, in order, with what to do about each" },
