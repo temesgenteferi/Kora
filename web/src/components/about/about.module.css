@@ -1,4 +1,4 @@
-/* About page: statement hero with photo, pillars, two-city figures, working with us. All values from tokens. */
+/* About page: shared layout, pillars, two-city figures, working with us. All values from tokens. */
 
 .wrap {
   max-width: var(--content-max);
@@ -50,58 +50,10 @@
   text-wrap: pretty;
 }
 
-/* ---------- 1 · Essence hero ---------- */
+/* ---------- 1 · Hero ---------- */
 .hero {
   padding-top: var(--hero-top);
   padding-bottom: var(--section-y-s);
-}
-.heroGrid {
-  align-items: end;
-  row-gap: var(--space-32);
-}
-.heroHead {
-  grid-column: 1 / span 10;
-  display: grid;
-  gap: var(--head-gap);
-  justify-items: start;
-}
-.heroTitle {
-  font-family: var(--font-serif);
-  font-variation-settings: var(--serif-cut);
-  font-weight: 400;
-  font-size: clamp(56px, 30.6px + 6.77vw, 128px);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-.heroTitle > span {
-  display: block;
-  color: var(--tone);
-}
-/* Lede sits on the headline's last baseline */
-.heroLede {
-  grid-column: 11 / -1;
-  max-width: 34ch;
-  padding-bottom: 0.4em;
-  font-size: var(--fs-body-l);
-  line-height: 1.5;
-  color: var(--ink-body);
-  text-wrap: pretty;
-}
-
-/* Hero photo, full width under the statement */
-.heroPhoto {
-  position: relative;
-  margin-top: var(--space-80);
-  aspect-ratio: 21 / 9;
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-}
-.fill {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
 }
 
 /* ---------- 2 · Pillars (horizontal accordion) ---------- */
@@ -291,14 +243,9 @@
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1023px) {
-  .heroHead,
-  .heroLede,
   .headRow .head,
   .headLede {
     grid-column: 1 / -1;
-  }
-  .heroLede {
-    padding-bottom: 0;
   }
   .figureValue {
     grid-column: 1 / span 7;
@@ -353,10 +300,6 @@
 
 /* ---------- Phone ---------- */
 @media (max-width: 767px) {
-  .heroPhoto {
-    margin-top: var(--space-56);
-    aspect-ratio: 4 / 3;
-  }
   .figureValue,
   .figureText {
     grid-column: 1 / -1;

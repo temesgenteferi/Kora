@@ -5,7 +5,9 @@ import { Footer } from "@/components/site/Footer";
 import { CtaCard } from "@/components/site/CtaCard";
 import { Label } from "@/components/Label";
 import { Headline } from "@/components/Headline";
-import { Photo } from "@/components/Photo";
+import { AboutHero } from "@/components/about/AboutHero";
+import { WhyNow } from "@/components/about/WhyNow";
+import { Leadership } from "@/components/about/Leadership";
 import { Pillars } from "@/components/about/Pillars";
 import { Corridor } from "@/components/about/Corridor";
 import { Working } from "@/components/about/Working";
@@ -21,8 +23,8 @@ export const metadata: Metadata = {
 
 /**
  * About. The deeper version of Home's statement, with none of Home's sections repeated:
- * the statement hero with one wide photo, the four pillars, the two cities as four figures, what working with KORA is like
- * (sticky heading beside a numbered list), and the page's own call to action. Layout after Harvey's company page.
+ * type-led hero, the four pillars, why now (five public reforms), the two cities as four figures, leadership (partner rows),
+ * what working with KORA is like, and the page's own call to action. Layout after Harvey's company page.
  */
 export default function About() {
   return (
@@ -30,26 +32,7 @@ export default function About() {
       <SmoothScroll />
       <SiteHeader />
       <main id="main" tabIndex={-1}>
-        <section data-theme="light" data-ground="light" className={s.hero} aria-labelledby="about-title">
-          <div className={s.wrap}>
-            <div className={`${s.grid} ${s.heroGrid}`}>
-              <div className={s.heroHead}>
-                <Label>About KORA</Label>
-                <h1 id="about-title" className={s.heroTitle}>
-                  Clarity <span>in complexity.</span>
-                </h1>
-              </div>
-              <p className={s.heroLede}>
-                KORA is a strategic legal partner for businesses, corporations and investors. We go beyond the legal question to help you navigate
-                complexity, manage risk and decide with confidence.
-              </p>
-            </div>
-            {/* Stand-in: this photo is also on Home. Replace with the About hero photo (studio/photo-prompts.md) before launch. */}
-            <div className={s.heroPhoto}>
-              <Photo src="/img/p2-approach.webp" alt="" focus="50% 45%" focusPhone="50% 40%" className={s.fill} />
-            </div>
-          </div>
-        </section>
+        <AboutHero />
 
         <section data-theme="light" data-ground="light" className={`${s.section} ${s.joined}`} aria-labelledby="pillars-title">
           <div className={s.wrap}>
@@ -65,6 +48,8 @@ export default function About() {
             <Pillars />
           </div>
         </section>
+
+        <WhyNow />
 
         <section data-theme="green" data-ground="green" className={s.section} aria-labelledby="corridor-title">
           <div className={s.wrap}>
@@ -82,7 +67,9 @@ export default function About() {
           </div>
         </section>
 
-        <section data-theme="light" data-ground="light" className={s.section} aria-labelledby="working-title">
+        <Leadership />
+
+        <section data-theme="light" data-ground="light" className={`${s.section} ${s.joined}`} aria-labelledby="working-title">
           <div className={`${s.wrap} ${s.grid}`}>
             <div className={`${s.head} ${s.stickyHead}`}>
               <Label>Working with us</Label>

@@ -319,6 +319,17 @@ export const about = {
     { value: "1 hour", text: "apart, East Africa time and South Africa time, so the working day is shared." },
     { value: "1 partner", text: "leads each matter from the first call, wherever the work sits." },
   ],
+  /**
+   * Why now: public reforms that changed what is possible in Ethiopia. Real, dated public facts; check each against the
+   * gazette before launch. Each links to the practice it touches.
+   */
+  reforms: [
+    { year: "2020", title: "More sectors open to foreign investors", line: "The Investment Proclamation (1180/2020) replaced the old list of closed sectors with a shorter one.", slug: "investment-market-entry" },
+    { year: "2021", title: "A capital market regulator", line: "The Capital Market Proclamation (1248/2021) created the Ethiopian Capital Market Authority.", slug: "regulatory-compliance" },
+    { year: "2024", title: "A market-based exchange rate", line: "The birr moved to a market-based rate, changing how deals are priced and profits repatriated.", slug: "banking-finance" },
+    { year: "2024", title: "Banking opens to foreign banks", line: "A new banking law allows foreign banks to own and operate in Ethiopia for the first time.", slug: "banking-finance" },
+    { year: "2025", title: "A securities exchange begins trading", line: "The Ethiopian Securities Exchange opened, giving companies a new way to raise capital.", slug: "corporate-commercial" },
+  ],
   contrasts: [
     { instead: "A memo listing every possible risk", kora: "The risks that matter, in order, with what to do about each" },
     { instead: "Legal language you have to translate", kora: "Plain language your board can act on" },
