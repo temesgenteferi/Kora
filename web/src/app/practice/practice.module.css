@@ -32,6 +32,28 @@
   line-height: 1.5;
   color: var(--ink-body);
 }
+/* Detail hero: intro, who leads it and the way in, stacked on the right */
+.heroSide {
+  grid-column: 11 / -1;
+  align-self: end;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-24);
+}
+.heroSide .lede {
+  grid-column: auto;
+}
+.ledBy {
+  padding-top: var(--space-16);
+  border-top: var(--border) solid var(--line);
+  align-self: stretch;
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+}
+.ledName {
+  color: var(--ink);
+  font-weight: 500;
+}
 .crumbs {
   display: flex;
   flex-wrap: wrap;
@@ -52,61 +74,102 @@
   color: var(--ink);
 }
 
-/* ---------- Overview: cards ---------- */
-.cardsSection {
+/* ---------- Overview: the full index (deeper than Home's list) ---------- */
+.index {
   padding-bottom: var(--section-y);
 }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gutter);
+.indexList {
+  border-top: var(--border) solid var(--line-strong);
 }
-/* Passes the card's four rows through, so rows line up across a row of cards */
-.cell {
-  display: grid;
-  grid-row: span 4;
-  grid-template-rows: subgrid;
-}
-
-/* ---------- Overview: how matters are staffed (green) ---------- */
-.staff {
-  padding-block: var(--section-y);
-}
-.staffHead {
-  grid-column: 1 / span 7;
-  display: grid;
-  gap: var(--head-gap);
-  align-content: start;
-}
-.staffList {
-  grid-column: 9 / -1;
-  border-top: var(--border) solid var(--line);
-}
-.staffList li {
-  display: grid;
-  grid-template-columns: var(--space-56) 1fr;
-  row-gap: var(--space-8);
-  padding-block: var(--space-24);
+.indexRow {
+  position: relative;
+  row-gap: var(--space-24);
+  padding-block: var(--space-40);
   border-bottom: var(--border) solid var(--line);
 }
-.num {
-  grid-row: span 2;
-  padding-top: 0.45em;
+.indexNum {
+  grid-column: 1 / span 1;
+  padding-top: 0.7em;
   font-size: var(--fs-label);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
 }
-.itemTitle {
+.indexHead {
+  grid-column: 2 / span 6;
+  display: grid;
+  gap: var(--space-12);
+  align-content: start;
+}
+.indexName {
   font-family: var(--font-serif);
   font-variation-settings: var(--serif-cut);
-  font-size: var(--fs-heading-3);
-  line-height: 1.25;
+  font-weight: 400;
+  font-size: var(--fs-heading-1);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
-.itemText {
-  max-width: 48ch;
+/* The whole row is the link target; the name carries the accessible link */
+.indexName a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.indexName a:focus-visible {
+  outline: none;
+}
+.indexRow:has(.indexName a:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.indexSummary {
+  max-width: 40ch;
+  color: var(--ink-muted);
+}
+.indexServices {
+  grid-column: 9 / span 5;
+  display: grid;
+  gap: var(--space-8);
+  padding-top: 0.6em;
   color: var(--ink-body);
+}
+.indexServices li {
+  display: grid;
+  grid-template-columns: var(--space-16) 1fr;
+}
+.indexServices li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: 0.62em;
+  background: var(--bullet);
+}
+.indexMore {
+  grid-column: 14 / -1;
+  justify-self: end;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding-top: 0.6em;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink);
+}
+.indexMore svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--dur-ui) var(--ease-ui);
+}
+.indexName a {
+  transition: color var(--dur-ui) var(--ease-ui);
+}
+.indexRow:hover .indexName a {
+  color: var(--kora-green);
+}
+.indexRow:hover .indexMore svg {
+  transform: translateX(4px);
 }
 
 /* ---------- Detail: what we advise on ---------- */
@@ -132,8 +195,23 @@
   padding-block: var(--space-24);
   border-bottom: var(--border) solid var(--line);
 }
-.servicesList .num {
-  grid-row: auto;
+.num {
+  padding-top: 0.45em;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+.itemTitle {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-heading-3);
+  line-height: 1.25;
+  color: var(--ink);
+}
+.itemText {
+  max-width: 48ch;
+  color: var(--ink-body);
 }
 
 /* ---------- Detail: questions clients bring (sand) ---------- */
@@ -165,45 +243,6 @@
   font-size: var(--fs-heading-3);
   line-height: 1.3;
   color: var(--ink);
-}
-.qNote {
-  font-size: var(--fs-small);
-  color: var(--ink-muted);
-}
-
-/* ---------- Detail: who leads it ---------- */
-.lead {
-  padding-block: var(--section-y);
-}
-.leadPhoto {
-  grid-column: 1 / span 5;
-  aspect-ratio: 4 / 5;
-}
-.leadBody {
-  grid-column: 7 / span 8;
-  align-self: end;
-  display: grid;
-  gap: var(--head-gap);
-  justify-items: start;
-}
-.leadName {
-  font-family: var(--font-serif);
-  font-variation-settings: var(--serif-cut);
-  font-weight: 400;
-  font-size: var(--fs-display-m);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-.leadRole {
-  margin-top: calc(var(--space-16) - var(--head-gap));
-  color: var(--ink-muted);
-}
-.leadLine {
-  max-width: 44ch;
-  font-size: var(--fs-body-l);
-  line-height: 1.5;
-  color: var(--ink-body);
 }
 
 /* ---------- Detail: other practices ---------- */
@@ -249,34 +288,40 @@
 @media (max-width: 1023px) {
   .heroHead,
   .lede,
-  .staffHead,
-  .staffList,
+  .heroSide,
   .servicesHead,
   .servicesList {
     grid-column: 1 / -1;
   }
-  .lede {
+  .lede,
+  .heroSide {
     margin-top: var(--space-32);
   }
-  .staffList,
+  .heroSide .lede {
+    margin-top: 0;
+  }
   .servicesList {
     margin-top: var(--head-space);
   }
   .servicesHead {
     position: static;
   }
-  .cards,
   .qList {
     grid-template-columns: minmax(0, 1fr);
   }
   .q {
     min-height: 0;
   }
-  .leadPhoto {
-    grid-column: 1 / span 4;
+  .indexHead {
+    grid-column: 2 / span 7;
   }
-  .leadBody {
-    grid-column: 5 / -1;
+  .indexServices {
+    grid-column: 10 / -1;
+  }
+  .indexMore {
+    grid-column: 2 / -1;
+    justify-self: start;
+    padding-top: 0;
   }
 }
 @media (max-width: 767px) {
@@ -287,15 +332,17 @@
   .servicesList li > :last-child {
     grid-column: 2;
   }
-  .staffList li {
-    grid-template-columns: var(--space-40) 1fr;
+  .indexNum {
+    grid-column: 1 / -1;
+    padding-top: 0;
   }
-  .leadPhoto,
-  .leadBody {
+  .indexHead,
+  .indexServices,
+  .indexMore {
     grid-column: 1 / -1;
   }
-  .leadPhoto {
-    margin-bottom: var(--space-32);
+  .indexServices {
+    padding-top: 0;
   }
   .othersList {
     grid-template-columns: minmax(0, 1fr);

@@ -7,8 +7,6 @@ import { Footer } from "@/components/site/Footer";
 import { BookButton } from "@/components/site/BookButton";
 import { Label } from "@/components/Label";
 import { Headline } from "@/components/Headline";
-import { Photo } from "@/components/Photo";
-import { Closing } from "@/components/home/Closing";
 import { practices, practiceHref, team } from "@/lib/content";
 import s from "../practice.module.css";
 
@@ -33,7 +31,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-/** One practice: hero, what we advise on, questions clients bring (sand), who leads it, other practices, closing. */
+/**
+ * One practice, deeper than its row on Home (brand rule 3): what we advise on, the questions clients
+ * bring, related practices. No Home section is repeated; the lead partner is named, not re-portrayed.
+ */
 export default async function PracticePage({ params }: Params) {
   const { slug } = await params;
   const index = practices.findIndex((x) => x.slug === slug);
@@ -61,7 +62,15 @@ export default async function PracticePage({ params }: Params) {
               </nav>
               <Headline as="h1" id="practice-title" size="display-l" lead={p.name} className={s.title} />
             </div>
-            <p className={s.lede}>{p.intro}</p>
+            <div className={s.heroSide}>
+              <p className={s.lede}>{p.intro}</p>
+              {lead ? (
+                <p className={s.ledBy}>
+                  Led by <span className={s.ledName}>{lead.name}</span>, {lead.role.toLowerCase()}
+                </p>
+              ) : null}
+              <BookButton arrow>Discuss your matter</BookButton>
+            </div>
           </div>
         </section>
 
@@ -102,26 +111,7 @@ export default async function PracticePage({ params }: Params) {
           </div>
         </section>
 
-        {lead ? (
-          <section data-theme="light" data-ground="light" className={s.lead} aria-labelledby="lead-title">
-            <div className={`${s.wrap} ${s.grid}`}>
-              <Photo src={lead.photo} alt={`Portrait of ${lead.name}`} focus={lead.focus} className={s.leadPhoto} standIn />
-              <div className={s.leadBody}>
-                <Label>Who leads it</Label>
-                <h2 id="lead-title" className={s.leadName}>
-                  {lead.name}
-                </h2>
-                <p className={s.leadRole}>
-                  {lead.role} · {lead.practice}
-                </p>
-                <p className={s.leadLine}>{lead.line}</p>
-                <BookButton arrow>Book a consultation</BookButton>
-              </div>
-            </div>
-          </section>
-        ) : null}
-
-        <section data-theme="sand" data-ground="sand" className={s.others} aria-labelledby="others-title">
+        <section data-theme="light" data-ground="light" className={s.others} aria-labelledby="others-title">
           <div className={s.wrap}>
             <Label as="h2" className={s.othersHead}>
               <span id="others-title">Other practice areas</span>
@@ -142,8 +132,6 @@ export default async function PracticePage({ params }: Params) {
             </ul>
           </div>
         </section>
-
-        <Closing label={p.name} lead={p.closing.lead} tone={p.closing.tone} />
       </main>
       <Footer />
     </>

@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { Footer } from "@/components/site/Footer";
 import { Label } from "@/components/Label";
 import { Headline } from "@/components/Headline";
-import { Card } from "@/components/Card";
-import { Reveal } from "@/components/Reveal";
-import { Closing } from "@/components/home/Closing";
 import { practices, practiceHref } from "@/lib/content";
 import s from "./practice.module.css";
 
@@ -18,13 +16,10 @@ export const metadata: Metadata = {
   openGraph: { url: "/practice", title: "Practice areas | KORA", description: "Six areas of law, one team around your decision.", images: ["/og.png"] },
 };
 
-const staffing = [
-  { t: "One partner leads", d: "A partner owns your matter from the first call and is the person you speak to throughout." },
-  { t: "Specialists join when needed", d: "If a contract raises a tax, employment or licensing question, the right colleague joins without a new brief." },
-  { t: "One scope, agreed first", d: "Every area the matter touches is in one written scope and fee, agreed before work starts." },
-];
-
-/** Practice overview: hero, six cards, how matters are staffed (green), closing. */
+/**
+ * Practice overview: the deeper version of Home's practice list (brand rule 3). Each area shows its
+ * summary and every service, then links on. No Home section is repeated; booking stays in the header.
+ */
 export default function PracticeIndex() {
   return (
     <>
@@ -41,37 +36,34 @@ export default function PracticeIndex() {
           </div>
         </section>
 
-        <section data-theme="light" data-ground="light" className={s.cardsSection} aria-label="All practice areas">
+        <section data-theme="light" data-ground="light" className={s.index} aria-label="All practice areas">
           <div className={s.wrap}>
-            <ul className={s.cards}>
+            <ol className={s.indexList}>
               {practices.map((p, i) => (
-                <Reveal key={p.slug} as="li" delay={(i % 3) * 80} className={s.cell}>
-                  <Card label={String(i + 1).padStart(2, "0")} title={p.name} points={[...p.points]} href={practiceHref(p)} cta="View practice" />
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section data-theme="green" data-ground="green" className={s.staff} aria-labelledby="staff-title">
-          <div className={`${s.wrap} ${s.grid}`}>
-            <div className={s.staffHead}>
-              <Label>How matters are staffed</Label>
-              <Headline id="staff-title" size="heading-1" lead="Most decisions touch" tone="more than one area of law." />
-            </div>
-            <ol className={s.staffList}>
-              {staffing.map((x, i) => (
-                <li key={x.t}>
-                  <span className={s.num}>{String(i + 1).padStart(2, "0")}</span>
-                  <span className={s.itemTitle}>{x.t}</span>
-                  <span className={s.itemText}>{x.d}</span>
+                <li key={p.slug} className={`${s.grid} ${s.indexRow}`}>
+                  <span className={s.indexNum}>{String(i + 1).padStart(2, "0")}</span>
+                  <div className={s.indexHead}>
+                    <h2 className={s.indexName}>
+                      <Link href={practiceHref(p)}>{p.name}</Link>
+                    </h2>
+                    <p className={s.indexSummary}>{p.summary}</p>
+                  </div>
+                  <ul className={s.indexServices} aria-label={`${p.name} services`}>
+                    {p.services.map((x) => (
+                      <li key={x.t}>{x.t}</li>
+                    ))}
+                  </ul>
+                  <Link href={practiceHref(p)} className={s.indexMore} aria-hidden="true" tabIndex={-1}>
+                    View practice
+                    <svg viewBox="0 0 16 16">
+                      <path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                    </svg>
+                  </Link>
                 </li>
               ))}
             </ol>
           </div>
         </section>
-
-        <Closing label="Not sure which area?" lead="Describe the decision," tone="we will find the right people." />
       </main>
       <Footer />
     </>
