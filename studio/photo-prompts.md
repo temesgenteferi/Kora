@@ -146,6 +146,17 @@ Cinematic editorial photograph, real camera, 85mm lens, available light only, pa
 
 ---
 
+### A1 → About · closing CTA card · generate landscape (crop 1:1 on desktop, 16:9 on tablet, 4:3 on phone)
+No reference image: this one is new. It sits on the right half of the About page's closing card, with the words on warm black to its left, so keep the subject in the centre-right and the left edge calm and dark.
+
+```text
+Create an original photograph.
+
+Morning in a quiet corner office high above Bole, Addis Ababa. A long walnut table runs along a floor-to-ceiling window; soft low sun comes in from the right and lays warm light across the table and one side of the person's face. One Ethiopian lawyer in their 40s, in a charcoal knit jacket over an open-collar shirt, sits side-on at the table, reading a single printed page held in both hands, calm and focused, not looking at the camera. On the table: a closed leather folder, a pen, a glass of water, nothing else. Beyond the glass, the city falls away soft and hazy, out of focus. The left third of the frame is in warm shadow: a plaster wall and the dark edge of a bookshelf, softly blurred in the foreground.
+
+Editorial documentary photograph, real camera, 50mm lens at f/2, natural window light only, warm palette of walnut, sand, off-white, deep green and near-black, soft film grain, quiet and clear mood. Landscape frame, subject in the centre-right, generous shadow on the left. No logos, no text, no screens, no watermark.
+```
+
 ## Team portraits for launch: shoot brief (P3–P5, real KORA people)
 
 - Each partner alone, standing, in KORA's office or a calm modern building: by a tall window (06) or on an atrium walkway with a railing (05).

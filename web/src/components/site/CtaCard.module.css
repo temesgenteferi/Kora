@@ -25,6 +25,9 @@
   position: relative;
   min-height: 100%;
 }
+.card[data-flip] .media {
+  order: 2;
+}
 .photo {
   position: absolute;
   inset: 0;
@@ -110,7 +113,9 @@
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
-  .media {
+  .media,
+  .card[data-flip] .media {
+    order: 0;
     aspect-ratio: 16 / 9;
     min-height: 0;
   }

@@ -14,26 +14,31 @@ type Props = {
   id?: string;
   /** Follows a section on the same light ground: share one gap instead of doubling it */
   joined?: boolean;
+  /** The page's own photo; defaults to the practice pages' glass office */
+  photo?: { src: string; alt: string; focus?: string; focusPhone?: string };
+  /** Photo on the right, words on the left */
+  flip?: boolean;
+};
+
+const defaultPhoto = {
+  src: "/img/cta-glass-office.webp",
+  alt: "A lawyer standing in a glass-walled office at dusk, the city lit behind her",
+  focus: "38% 50%",
+  focusPhone: "38% 40%",
 };
 
 /**
  * Closing call to action for inner pages. Its own form, not a copy of Home's closing band: a split card,
- * photo on the left half (spare 11, glass office at dusk), words on solid warm black on the right, so no
+ * photo on one half (each page can pass its own; flip puts it on the right), words on solid warm black, so no
  * text ever sits on the photo. Two ways in (book or call), then three facts as aligned rows.
  */
-export function CtaCard({ label, lead, tone, text, id = "cta-title", joined = false }: Props) {
+export function CtaCard({ label, lead, tone, text, id = "cta-title", joined = false, photo = defaultPhoto, flip = false }: Props) {
   return (
     <section data-theme="light" data-ground="light" className={s.section} data-joined={joined || undefined} aria-labelledby={id}>
       <div className={s.wrap}>
-        <div className={s.card} data-theme="dark">
+        <div className={s.card} data-theme="dark" data-flip={flip || undefined}>
           <div className={s.media}>
-            <Photo
-              src="/img/cta-glass-office.webp"
-              alt="A lawyer standing in a glass-walled office at dusk, the city lit behind her"
-              focus="38% 50%"
-              focusPhone="38% 40%"
-              className={s.photo}
-            />
+            <Photo src={photo.src} alt={photo.alt} focus={photo.focus} focusPhone={photo.focusPhone} className={s.photo} />
           </div>
 
           <div className={s.body}>

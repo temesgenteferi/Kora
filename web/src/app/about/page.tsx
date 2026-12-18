@@ -91,7 +91,15 @@ export default function About() {
 
         <CtaCard
           joined
+          flip
           id="about-cta-title"
+          /* Stand-in from the generated set until the A1 photo (studio/photo-prompts.md) is made */
+          photo={{
+            src: "/img/about-cta.webp",
+            alt: "Three colleagues walking together across a sunlit stone floor, seen from above",
+            focus: "52% 45%",
+            focusPhone: "52% 22%",
+          }}
           label="Book a consultation"
           lead="See what clarity looks like"
           tone="on your own matter."
