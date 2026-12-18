@@ -1,0 +1,138 @@
+.section {
+  padding-block: var(--section-y);
+}
+.section[data-joined] {
+  padding-top: 0;
+}
+.wrap {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+/* The card carries the dark theme, so its text and buttons take the dark tokens */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  min-height: clamp(560px, 46vw, 720px);
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--ink-body);
+}
+.media {
+  position: absolute;
+  inset: 0;
+}
+.photo {
+  width: 100%;
+  height: 100%;
+}
+/* Photo stays clear on the left; the words sit on a warm shade on the right.
+   Measured on real pixels (brightest pixel under each line): body text 7:1+, muted headline half 4.5:1+ at every width. */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgb(43 39 35 / 0) 0%,
+    rgb(43 39 35 / 0.2) 30%,
+    rgb(43 39 35 / 0.82) 50%,
+    rgb(43 39 35 / 0.94) 62%,
+    rgb(43 39 35 / 0.96) 100%
+  );
+}
+
+.body {
+  position: relative;
+  grid-column: 9 / -1;
+  align-self: end;
+  display: grid;
+  gap: var(--head-gap);
+  justify-items: start;
+  padding: var(--space-80) var(--space-56) var(--space-56) 0;
+}
+.title {
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.text {
+  max-width: 40ch;
+  font-size: var(--fs-body-l);
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16) var(--space-32);
+  margin-top: var(--space-8);
+}
+
+.facts {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-16);
+  margin: var(--space-24) 0 0;
+  padding-top: var(--space-24);
+  border-top: var(--border) solid var(--line);
+}
+.facts div {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+.facts dt {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.facts dd {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Tablet: the words take more of the card, the shade starts earlier */
+@media (max-width: 1199px) {
+  .body {
+    grid-column: 7 / -1;
+    padding-right: var(--space-40);
+  }
+  .shade {
+    background: linear-gradient(
+      to right,
+      rgb(43 39 35 / 0.1) 0%,
+      rgb(43 39 35 / 0.65) 25%,
+      rgb(43 39 35 / 0.94) 40%,
+      rgb(43 39 35 / 0.96) 100%
+    );
+  }
+}
+
+/* Phone and small tablet: photo on top, words below on the dark ground (no text over the photo) */
+@media (max-width: 899px) {
+  .card {
+    display: block;
+    min-height: 0;
+  }
+  .media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+  }
+  .shade {
+    background: linear-gradient(to bottom, rgb(43 39 35 / 0) 60%, rgb(43 39 35 / 1) 100%);
+  }
+  .body {
+    padding: var(--space-32) var(--space-24) var(--space-32);
+  }
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { Footer } from "@/components/site/Footer";
+import { CtaCard } from "@/components/site/CtaCard";
 import { BookButton } from "@/components/site/BookButton";
 import { Button } from "@/components/Button";
 import { Label } from "@/components/Label";
@@ -156,6 +157,14 @@ export default async function PracticePage({ params }: Params) {
             </ul>
           </div>
         </section>
+
+        <CtaCard
+          joined
+          label={`Talk to the ${p.name.toLowerCase()} team`}
+          lead={p.closing.lead}
+          tone={p.closing.tone}
+          text={`Tell us what you are deciding. ${p.lead} or a partner from the team replies within one working day, before anything is signed.`}
+        />
       </main>
       <Footer />
     </>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { Footer } from "@/components/site/Footer";
+import { CtaCard } from "@/components/site/CtaCard";
 import { Label } from "@/components/Label";
 import { Headline } from "@/components/Headline";
 import { Photo } from "@/components/Photo";
@@ -61,6 +62,13 @@ export default function PracticeIndex() {
             <DecisionMap />
           </div>
         </section>
+
+        <CtaCard
+          label="Book a consultation"
+          lead="Bring us the decision."
+          tone="We bring the right partners."
+          text="You don't need to know which area of law it falls under. Describe what you are weighing up, and one partner will lead it with the practices it needs."
+        />
       </main>
       <Footer />
     </>
