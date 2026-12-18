@@ -36,5 +36,5 @@ Marked placeholders for now, sized for each slot. The user will share real photo
 ## Rules that never break (confirmed)
 1. Logo files are placed whole: never redrawn, cropped, distorted or recoloured outside the four brand colours.
 2. No invented stats, testimonials, credentials or results. Placeholders are labelled as placeholders.
-3. No section, copy or photo appears twice across the site.
+3. No section, copy or photo appears twice across the site. **Inner pages are the deeper, more expressive version of a Home highlight, not a copy of Home** (user, 2026-12-18): components and tokens are reused, but sections are new, adapted from the references' own inner pages in KORA's direction; no Home section type is repeated (closing band, process steps, team slider, FAQ, offices). Booking stays reachable through the header.
 4. Writing follows the brand brief: plain language, no legal jargon, no stiff corporate phrasing.
