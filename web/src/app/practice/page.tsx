@@ -66,7 +66,7 @@ export default function PracticeIndex() {
         <CtaCard
           label="Book a consultation"
           lead="Bring us the decision."
-          tone="We bring the right partners."
+          tone="We bring the team."
           text="You don't need to know which area of law it falls under. Describe what you are weighing up, and one partner will lead it with the practices it needs."
         />
       </main>

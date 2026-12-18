@@ -10,55 +10,52 @@
   padding-inline: var(--page-margin);
 }
 
-/* The card carries the dark theme, so its text and buttons take the dark tokens */
+/* Split card on the page grid: photo spans columns 1–8, words columns 9–16 on solid warm black.
+   The card carries the dark theme, so its text and buttons take the dark tokens. */
 .card {
-  position: relative;
   display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  column-gap: var(--gutter);
-  min-height: clamp(560px, 46vw, 720px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: clamp(560px, 44vw, 680px);
   overflow: hidden;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink-body);
 }
 .media {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  min-height: 100%;
 }
 .photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
-/* Photo stays clear on the left; the words sit on a warm shade on the right.
-   Measured on real pixels (brightest pixel under each line): body text 7:1+, muted headline half 4.5:1+ at every width. */
-.shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to right,
-    rgb(43 39 35 / 0) 0%,
-    rgb(43 39 35 / 0.2) 30%,
-    rgb(43 39 35 / 0.82) 50%,
-    rgb(43 39 35 / 0.94) 62%,
-    rgb(43 39 35 / 0.96) 100%
-  );
-}
 
+/* Words: one column, one left edge. Top group sits at the top, facts at the bottom. */
 .body {
-  position: relative;
-  grid-column: 9 / -1;
-  align-self: end;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-56);
+  padding: var(--space-56);
+}
+.top {
   display: grid;
   gap: var(--head-gap);
   justify-items: start;
-  padding: var(--space-80) var(--space-56) var(--space-56) 0;
 }
 .title {
-  max-width: 14ch;
-  text-wrap: balance;
+  max-width: none;
+}
+/* The muted half starts its own line, so the headline breaks where the sentence does */
+.title > span {
+  display: block;
 }
 .text {
-  max-width: 40ch;
+  max-width: 44ch;
+  text-wrap: pretty;
+  margin-top: var(--space-8);
   font-size: var(--fs-body-l);
   line-height: 1.5;
   color: var(--ink-body);
@@ -68,71 +65,71 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-16) var(--space-32);
-  margin-top: var(--space-8);
+  margin-top: var(--space-24);
 }
 
+/* Facts as aligned rows: label column and value column, one line each */
 .facts {
-  width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+.fact {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: baseline;
   gap: var(--space-16);
-  margin: var(--space-24) 0 0;
-  padding-top: var(--space-24);
+  padding-block: var(--space-12);
   border-top: var(--border) solid var(--line);
 }
-.facts div {
-  display: grid;
-  gap: var(--space-4);
-  align-content: start;
+.fact:last-child {
+  border-bottom: var(--border) solid var(--line);
 }
-.facts dt {
+.fact dt {
   font-size: var(--fs-label);
   font-weight: 500;
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--ink-muted);
 }
-.facts dd {
+.fact dd {
   margin: 0;
   font-size: var(--fs-small);
   line-height: 1.45;
   color: var(--ink);
 }
 
-/* Tablet: the words take more of the card, the shade starts earlier */
 @media (max-width: 1199px) {
   .body {
-    grid-column: 7 / -1;
-    padding-right: var(--space-40);
-  }
-  .shade {
-    background: linear-gradient(
-      to right,
-      rgb(43 39 35 / 0.1) 0%,
-      rgb(43 39 35 / 0.65) 25%,
-      rgb(43 39 35 / 0.94) 40%,
-      rgb(43 39 35 / 0.96) 100%
-    );
+    padding: var(--space-40);
   }
 }
 
-/* Phone and small tablet: photo on top, words below on the dark ground (no text over the photo) */
+/* Phone and small tablet: photo on top, words below */
 @media (max-width: 899px) {
   .card {
-    display: block;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
   .media {
-    position: relative;
-    aspect-ratio: 4 / 3;
-  }
-  .shade {
-    background: linear-gradient(to bottom, rgb(43 39 35 / 0) 60%, rgb(43 39 35 / 1) 100%);
+    aspect-ratio: 16 / 9;
+    min-height: 0;
   }
   .body {
-    padding: var(--space-32) var(--space-24) var(--space-32);
+    padding: var(--space-40);
+    gap: var(--space-40);
   }
-  .facts {
+}
+
+/* Phone: taller photo crop; each fact stacks label over value so nothing wraps beside its label */
+@media (max-width: 599px) {
+  .media {
+    aspect-ratio: 4 / 3;
+  }
+  .body {
+    padding: var(--space-32) var(--space-24);
+  }
+  .fact {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
   }
 }

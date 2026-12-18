@@ -3,7 +3,7 @@ import { Headline } from "../Headline";
 import { Button } from "../Button";
 import { Photo } from "../Photo";
 import { BookButton } from "./BookButton";
-import { booking, offices } from "@/lib/content";
+import { offices } from "@/lib/content";
 import s from "./CtaCard.module.css";
 
 type Props = {
@@ -17,9 +17,9 @@ type Props = {
 };
 
 /**
- * Closing call to action for inner pages. Its own form, not a copy of Home's closing band: a full-width
- * photo card (spare 11, glass office at dusk) with the words on a warm shade to the right, both ways in
- * (book or call) and the facts a visitor needs before deciding. Each page passes its own words.
+ * Closing call to action for inner pages. Its own form, not a copy of Home's closing band: a split card,
+ * photo on the left half (spare 11, glass office at dusk), words on solid warm black on the right, so no
+ * text ever sits on the photo. Two ways in (book or call), then three facts as aligned rows.
  */
 export function CtaCard({ label, lead, tone, text, id = "cta-title", joined = false }: Props) {
   return (
@@ -30,16 +30,16 @@ export function CtaCard({ label, lead, tone, text, id = "cta-title", joined = fa
             <Photo
               src="/img/cta-glass-office.webp"
               alt="A lawyer standing in a glass-walled office at dusk, the city lit behind her"
-              focus="30% 45%"
-              focusPhone="36% 45%"
+              focus="38% 50%"
+              focusPhone="38% 40%"
               className={s.photo}
             />
-            <span className={s.shade} aria-hidden="true" />
           </div>
 
           <div className={s.body}>
+            <div className={s.top}>
             <Label>{label}</Label>
-            <Headline id={id} size="display-l" lead={lead} tone={tone} className={s.title} />
+            <Headline id={id} size="display-m" lead={lead} tone={tone} className={s.title} />
             <p className={s.text}>{text}</p>
             <div className={s.actions}>
               <BookButton arrow>Book a consultation</BookButton>
@@ -47,18 +47,19 @@ export function CtaCard({ label, lead, tone, text, id = "cta-title", joined = fa
                 Call an office
               </Button>
             </div>
+            </div>
             <dl className={s.facts}>
-              <div>
+              <div className={s.fact}>
                 <dt>Reply</dt>
-                <dd>{booking.response}</dd>
+                <dd>Within one working day</dd>
               </div>
-              <div>
+              <div className={s.fact}>
                 <dt>Offices</dt>
                 <dd>{offices.map((o) => o.city).join(" · ")}</dd>
               </div>
-              <div>
+              <div className={s.fact}>
                 <dt>Hours</dt>
-                <dd>{booking.hours}</dd>
+                <dd>Monday to Friday, 8:30–17:30</dd>
               </div>
             </dl>
           </div>
