@@ -262,131 +262,6 @@
   color: #d6e0d2;
 }
 
-/* ---------- 3 · Corridor ---------- */
-.route {
-  --dot: 12px;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--gutter);
-  margin-top: var(--head-space);
-}
-.node {
-  position: relative;
-  display: grid;
-  gap: var(--space-8);
-  align-content: start;
-  justify-items: start;
-}
-.node[data-side="end"] {
-  justify-items: end;
-  text-align: right;
-}
-.nodeDot {
-  width: var(--dot);
-  height: var(--dot);
-  margin-bottom: var(--space-24);
-  border-radius: 50%;
-  background: var(--kora-lime);
-  box-shadow: 0 0 0 6px rgb(245 255 221 / 0.18);
-}
-.coords {
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: var(--ls-label);
-  color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-.city {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-variation-settings: var(--serif-cut);
-  font-weight: 400;
-  font-size: var(--fs-display-m);
-  line-height: 1.1;
-  letter-spacing: var(--ls-display);
-  color: var(--ink);
-}
-.role {
-  margin-top: var(--space-8);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--kora-lime);
-}
-.leads {
-  max-width: 30ch;
-  font-size: var(--fs-body-l);
-  line-height: 1.5;
-  color: var(--ink-body);
-  text-wrap: pretty;
-}
-/* The line runs dot centre to dot centre and draws in on entry */
-.routeLine {
-  position: absolute;
-  top: calc(var(--dot) / 2);
-  left: var(--dot);
-  right: var(--dot);
-  height: 1px;
-  background: var(--line-strong);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.4s var(--ease-reveal);
-}
-.routeTag {
-  position: absolute;
-  top: calc(var(--dot) / 2);
-  left: 50%;
-  padding: var(--space-4) var(--space-12);
-  border: var(--border) solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: var(--ls-label);
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translate(-50%, -50%);
-  transition: opacity 500ms var(--ease-ui) 1.1s;
-}
-.route[data-in] .routeLine {
-  transform: none;
-}
-.route[data-in] .routeTag {
-  opacity: 1;
-}
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: var(--gutter);
-  margin: var(--space-80) 0 0;
-}
-.factItem {
-  display: grid;
-  gap: var(--space-8);
-  align-content: start;
-  padding-top: var(--space-24);
-  border-top: var(--border) solid var(--line);
-}
-.factValue {
-  font-family: var(--font-serif);
-  font-variation-settings: var(--serif-cut);
-  font-size: var(--fs-display-m);
-  line-height: 1.1;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-.factLabel {
-  margin: 0;
-  font-size: var(--fs-small);
-  line-height: 1.5;
-  color: var(--ink-muted);
-}
-
 /* ---------- 4 · Contrasts ---------- */
 .contrasts {
   --cols: minmax(0, 1fr) 48px minmax(0, 1.25fr);
@@ -491,41 +366,6 @@
 
 /* ---------- Phone ---------- */
 @media (max-width: 767px) {
-  .route {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-56);
-    padding-left: calc(var(--dot) + var(--space-24));
-  }
-  .node,
-  .node[data-side="end"] {
-    justify-items: start;
-    text-align: left;
-  }
-  .nodeDot {
-    position: absolute;
-    left: calc(-1 * (var(--dot) + var(--space-24)));
-    top: 2px;
-    margin: 0;
-  }
-  .routeLine,
-  .routeTag {
-    display: none;
-  }
-  /* Vertical line from the first dot down to the second */
-  .node[data-side="start"]::before {
-    content: "";
-    position: absolute;
-    left: calc(-1 * (var(--dot) + var(--space-24)) + var(--dot) / 2);
-    top: calc(var(--dot) + 2px + var(--space-8));
-    bottom: calc(-1 * var(--space-56) + var(--space-8));
-    width: 1px;
-    background: var(--line-strong);
-  }
-  .facts {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-24);
-    margin-top: var(--space-56);
-  }
   .contrastHead {
     display: none;
   }
@@ -548,10 +388,6 @@
   .essenceDot {
     animation: none;
     transform: none;
-  }
-  .routeLine,
-  .routeTag {
-    transition: none;
   }
   .pillar,
   .pillarBody {
