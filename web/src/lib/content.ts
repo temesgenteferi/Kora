@@ -11,32 +11,147 @@ import { site } from "./site";
 
 const host = new URL(site.url).hostname;
 
+/**
+ * The six practice areas. `points` feed Home and the overview cards; the rest feeds each practice page.
+ * `lead` names a partner in `team` (SAMPLE). Services and questions describe kinds of work, never results.
+ */
 export const practices = [
   {
+    slug: "corporate-commercial",
     name: "Corporate & commercial",
     points: ["Company formation, governance and restructuring", "Commercial contracts that hold up when tested", "Joint ventures and shareholder agreements"],
+    summary: "Company structure, contracts and governance that hold up when tested.",
+    intro:
+      "We set up and look after the legal structure of your business: how it is owned, how decisions are made and what your contracts commit you to. The aim is simple: fewer surprises later.",
+    services: [
+      { t: "Company formation and registration", d: "Choosing the right vehicle, registering it and setting up its governance from day one." },
+      { t: "Shareholder and joint venture agreements", d: "Who decides what, how value is shared and how partners can leave." },
+      { t: "Commercial contracts", d: "Supply, distribution, agency and service agreements, written for how they will be used." },
+      { t: "Governance and board advice", d: "Board procedures, directors' duties and company secretarial support." },
+      { t: "Restructuring", d: "Mergers, transfers of business and group reorganisations." },
+    ],
+    questions: [
+      "Which company form suits a foreign-owned business in Ethiopia?",
+      "What should our shareholder agreement say about deadlock?",
+      "Can we rely on this distributor contract if things go wrong?",
+    ],
+    lead: "Dawit Alemu",
+    closing: { lead: "Structure it once,", tone: "and properly." },
   },
   {
+    slug: "investment-market-entry",
     name: "Investment & market entry",
     points: ["Licensing and investment permits", "Choosing the right structure to enter", "Due diligence before you commit"],
+    summary: "Licences, structure and the questions to settle before you commit.",
+    intro:
+      "Entering a market is a sequence of decisions: which sector rules apply, which structure to use, how money moves in and out. We set out that sequence early, so your plans match what the law allows.",
+    services: [
+      { t: "Investment permits and licensing", d: "Sector eligibility, investment permits and business licences." },
+      { t: "Entry structure", d: "Subsidiary, branch, joint venture or acquisition, weighed against your plans." },
+      { t: "Due diligence", d: "A legal review of a target, partner or asset before you commit." },
+      { t: "Foreign exchange and repatriation", d: "How capital comes in, and how profits and dividends go out." },
+      { t: "Incentives and approvals", d: "The incentives on offer and the approvals that come with them." },
+    ],
+    questions: [
+      "Is our sector open to foreign investors, and on what terms?",
+      "Should we enter through a branch or a subsidiary?",
+      "How do we repatriate profits from Ethiopia?",
+    ],
+    lead: "Meron Tesfaye",
+    closing: { lead: "Settle the questions", tone: "before you commit." },
   },
   {
+    slug: "banking-finance",
     name: "Banking & finance",
     points: ["Lending and security", "Foreign exchange and repatriation questions", "Financing for projects and growth"],
+    summary: "Lending, security and foreign exchange, structured for the deal.",
+    intro:
+      "We act for borrowers and lenders on the documents behind a financing, and on the foreign exchange rules that shape how money moves across borders.",
+    services: [
+      { t: "Lending and loan documents", d: "Term loans, working capital facilities and the terms that come with them." },
+      { t: "Security and guarantees", d: "Mortgages, pledges and guarantees that can be enforced." },
+      { t: "Project and trade finance", d: "Financing structures for projects, imports and exports." },
+      { t: "Foreign exchange compliance", d: "Central bank directives and approvals for cross-border payments." },
+      { t: "Refinancing and restructuring", d: "Changing the terms when circumstances change." },
+    ],
+    questions: [
+      "What security can a lender take over assets in Ethiopia?",
+      "Which approvals does a foreign-currency loan need?",
+      "Can we refinance without breaching our existing covenants?",
+    ],
+    lead: "Meron Tesfaye",
+    closing: { lead: "Finance that works", tone: "on paper and in practice." },
   },
   {
+    slug: "employment",
     name: "Employment",
     points: ["Contracts, policies and workplace rules", "Expatriate staff and work permits", "Restructuring and disputes with staff"],
+    summary: "Contracts, policies and people decisions, handled early.",
+    intro:
+      "Most employment disputes start with a document that did not say enough. We help you get contracts, policies and staff decisions right before they become a problem.",
+    services: [
+      { t: "Employment contracts", d: "Contracts for local and senior staff that reflect the law and how you work." },
+      { t: "Workplace policies", d: "Work rules, codes of conduct and disciplinary procedures." },
+      { t: "Expatriate staff", d: "Work permits, residence and secondment arrangements." },
+      { t: "Restructuring and redundancy", d: "Reorganising teams lawfully and fairly." },
+      { t: "Workplace disputes", d: "Grievances, dismissals and labour proceedings." },
+    ],
+    questions: [
+      "What must an Ethiopian employment contract include?",
+      "How long does a work permit for a foreign manager take?",
+      "How do we restructure a team without a dispute?",
+    ],
+    lead: "Dawit Alemu",
+    closing: { lead: "Get the people side right", tone: "from the start." },
   },
   {
+    slug: "regulatory-compliance",
     name: "Regulatory & compliance",
     points: ["Sector rules explained for your business", "Compliance reviews and fixes", "Dealing with regulators"],
+    summary: "Sector rules explained, and compliance that fits how you work.",
+    intro:
+      "Regulation changes what a business may do, and how. We explain the rules that apply to you, check where you stand and help you deal with regulators.",
+    services: [
+      { t: "Regulatory mapping", d: "Which laws, regulators and licences apply to your business." },
+      { t: "Compliance reviews", d: "A clear view of where you meet the rules and where you do not." },
+      { t: "Policies and controls", d: "Practical policies for data protection, anti-corruption and sector rules." },
+      { t: "Dealing with regulators", d: "Applications, inspections and correspondence with authorities." },
+      { t: "Keeping up with change", d: "What new laws and directives mean for your business." },
+    ],
+    questions: [
+      "Which regulator oversees our business?",
+      "What does the new directive change for us?",
+      "Are our licences still valid after the restructure?",
+    ],
+    lead: "Meron Tesfaye",
+    closing: { lead: "Know the rules", tone: "before they are tested." },
   },
   {
+    slug: "disputes",
     name: "Disputes",
     points: ["Early advice to avoid a dispute", "Negotiation and settlement", "Litigation and arbitration"],
+    summary: "Early advice, negotiation and, where needed, court or arbitration.",
+    intro:
+      "The best dispute is the one that never starts. When one does, we tell you plainly where you stand, try to resolve it early and prepare thoroughly if it has to go further.",
+    services: [
+      { t: "Early case assessment", d: "An honest view of your position, the risks and your options." },
+      { t: "Negotiation and settlement", d: "Resolving matters on terms you can live with." },
+      { t: "Litigation", d: "Commercial cases before the courts." },
+      { t: "Arbitration", d: "Domestic and international arbitration." },
+      { t: "Enforcement", d: "Turning a judgment or award into recovery." },
+    ],
+    questions: [
+      "Is this claim worth pursuing?",
+      "Can we enforce a foreign arbitral award in Ethiopia?",
+      "How should we respond to a demand letter?",
+    ],
+    lead: "Yonas Bekele",
+    closing: { lead: "Know where you stand", tone: "before you respond." },
   },
 ] as const;
+
+export type Practice = (typeof practices)[number];
+export const practiceHref = (p: Practice) => `/practice/${p.slug}`;
 
 export const offices = [
   {
@@ -66,14 +181,14 @@ export const offices = [
 ] as const;
 
 export const navLinks = [
-  { href: "/#practice", label: "Practice" },
+  { href: "/practice", label: "Practice" },
   { href: "/#approach", label: "Approach" },
   { href: "/#offices", label: "Offices" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
 export const menuTiles = [
-  { n: "01", href: "/#practice", title: "Practice", line: "Six areas, one team." },
+  { n: "01", href: "/practice", title: "Practice", line: "Six areas, one team." },
   { n: "02", href: "/#approach", title: "How we work", line: "From first call to follow-through." },
   { n: "03", href: "/#team", title: "Team", line: "The people who read the detail." },
   { n: "04", href: "/#offices", title: "Offices", line: "Addis Ababa and Johannesburg." },

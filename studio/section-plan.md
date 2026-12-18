@@ -74,3 +74,21 @@ Grounds: **Paper** (light), **Sand**, **Green**, **Warm black** (dark). Neighbou
 1. Is a 2027 market-entry guide real or planned? If not, section 7 shows a marked placeholder topic.
 2. Response time and office hours for the booking panel and Contact page.
 3. Partner names, roles and portraits (P3–P5).
+
+## Practice areas (added 2026-12-18)
+
+**/practice** (overview)
+1. Hero · Paper · "Six areas of law, one team around your decision." with a one-line lede
+2. Six practice cards · Paper (shares the hero's ground) · Card component, links to each page
+3. How matters are staffed · Green · three numbered rows (partner leads, specialists join, one scope)
+4. Closing · Warm black · "Describe the decision, we will find the right people."
+
+**/practice/[slug]** (six pages, one template, content in `lib/content.ts`)
+1. Hero · Paper · breadcrumb, practice name, intro
+2. What we advise on · Paper · sticky summary left, five numbered services right
+3. Questions clients bring · Sand · three question cards, each opens booking
+4. Who leads it · Paper · lead partner portrait (generated stand-in, SAMPLE name) and booking
+5. Other practice areas · Sand · links to the other five
+6. Closing · Warm black · a statement written for that practice
+
+No photo, headline or closing statement repeats across pages.

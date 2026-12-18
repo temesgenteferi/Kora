@@ -7,7 +7,7 @@ import { Button } from "../Button";
 import { Label } from "../Label";
 import { Headline } from "../Headline";
 import { OPEN_PANEL } from "./BookButton";
-import { booking, menuTiles, offices, practices } from "@/lib/content";
+import { booking, menuTiles, offices, practices, practiceHref } from "@/lib/content";
 import s from "./Panels.module.css";
 
 type Ground = "light" | "sand" | "green" | "dark";
@@ -132,7 +132,7 @@ export function SiteHeader() {
               <ul className={s.links}>
                 {practices.map((p) => (
                   <li key={p.name}>
-                    <Link href="/#practice" onClick={close}>
+                    <Link href={practiceHref(p)} onClick={close}>
                       {p.name}
                     </Link>
                   </li>

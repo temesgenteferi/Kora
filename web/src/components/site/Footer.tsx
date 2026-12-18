@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "../Logo";
 import { Label } from "../Label";
 import { BookButton } from "./BookButton";
-import { offices, practices } from "@/lib/content";
+import { offices, practices, practiceHref } from "@/lib/content";
 import s from "./Footer.module.css";
 
 /** Footer (Amperos R17): sits on warm black, under the closing section on Home and alone on Contact. */
@@ -22,7 +22,7 @@ export function Footer() {
             <ul>
               {practices.map((p) => (
                 <li key={p.name}>
-                  <Link href="/#practice">{p.name}</Link>
+                  <Link href={practiceHref(p)}>{p.name}</Link>
                 </li>
               ))}
             </ul>

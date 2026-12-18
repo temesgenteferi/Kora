@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Label } from "../Label";
 import { Headline } from "../Headline";
-import { practices } from "@/lib/content";
+import { Button } from "../Button";
+import { practices, practiceHref } from "@/lib/content";
 import s from "./Practice.module.css";
 
 /**
@@ -34,6 +35,9 @@ export function Practice() {
           <Label>Practice</Label>
           <Headline id="practice-title" size="heading-1" lead="Full-service counsel," tone="one team." />
           <p className={s.lede}>Six areas of law, handled by people who talk to each other. Bring the whole matter and we staff it around the decision.</p>
+          <Button variant="outline" href="/practice" arrow className={s.all}>
+            All practice areas
+          </Button>
         </div>
         <ol className={s.list}>
           {practices.map((p, i) => (
@@ -56,6 +60,9 @@ export function Practice() {
                     <li key={pt}>{pt}</li>
                   ))}
                 </ul>
+                <Button variant="text" href={practiceHref(p)} arrow className={s.more}>
+                  View practice
+                </Button>
               </details>
             </li>
           ))}
