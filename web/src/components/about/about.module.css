@@ -89,67 +89,6 @@
   text-wrap: pretty;
 }
 
-.essence {
-  position: relative;
-  margin-top: var(--space-80);
-}
-/* One row: tangle (fixed proportions), straight run (stretches), end dot. The row is revealed left to right. */
-.essenceRow {
-  display: flex;
-  align-items: center;
-  clip-path: inset(-12px 100% -12px 0);
-  animation: draw 1.8s var(--ease-reveal) 0.3s forwards;
-}
-.essenceSvg {
-  flex: none;
-  width: clamp(150px, 92px + 15.5vw, 400px);
-  height: auto;
-  overflow: visible;
-}
-.essencePath {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-/* Meets the path's end at its mid-height (y 60 of 120) */
-.essenceRun {
-  flex: 1;
-  height: 1.5px;
-  background: var(--ink);
-}
-.essenceDot {
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--bullet);
-  transform: scale(0);
-  animation: pop 0.5s var(--ease-ui) 1.9s forwards;
-}
-.essenceEnds {
-  display: flex;
-  justify-content: space-between;
-  margin-top: var(--space-16);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-@keyframes draw {
-  to {
-    clip-path: inset(-12px -12px -12px 0);
-  }
-}
-@keyframes pop {
-  to {
-    transform: none;
-  }
-}
-
 /* ---------- 2 · Pillars (horizontal accordion) ---------- */
 .pillars {
   display: flex;
@@ -381,14 +320,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .essenceRow {
-    animation: none;
-    clip-path: none;
-  }
-  .essenceDot {
-    animation: none;
-    transform: none;
-  }
   .pillar,
   .pillarBody {
     transition: none;

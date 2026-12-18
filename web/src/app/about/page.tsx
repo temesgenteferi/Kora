@@ -5,7 +5,7 @@ import { Footer } from "@/components/site/Footer";
 import { CtaCard } from "@/components/site/CtaCard";
 import { Label } from "@/components/Label";
 import { Headline } from "@/components/Headline";
-import { EssenceLine } from "@/components/about/EssenceLine";
+import { EssenceTerms } from "@/components/about/EssenceTerms";
 import { Pillars } from "@/components/about/Pillars";
 import { Corridor } from "@/components/about/Corridor";
 import { Contrasts } from "@/components/about/Contrasts";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 /**
  * About. The deeper version of Home's statement, with none of Home's sections repeated:
- * essence hero with the line motif, the four pillars, the two-city corridor, what working with KORA
+ * essence hero with the terms that fade to one decision, the four pillars, the two-city corridor, what working with KORA
  * is like, and the page's own call to action.
  */
 export default function About() {
@@ -44,7 +44,7 @@ export default function About() {
                 complexity, manage risk and decide with confidence.
               </p>
             </div>
-            <EssenceLine />
+            <EssenceTerms />
           </div>
         </section>
 
