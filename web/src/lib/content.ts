@@ -239,7 +239,7 @@ export const offices = [
 
 export const navLinks = [
   { href: "/practice", label: "Practice" },
-  { href: "/#approach", label: "Approach" },
+  { href: "/about", label: "About" },
   { href: "/#offices", label: "Offices" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -287,3 +287,55 @@ export const team = [
     focus: "50% 35%",
   },
 ] as const;
+
+/** About page. Pillars and purpose come from the brand brief (§4, §6); the "In practice" lines and contrasts describe how KORA works, not results. */
+export const about = {
+  pillars: [
+    {
+      name: "Expertise",
+      line: "Strong legal and commercial understanding.",
+      practice: "Advice that accounts for the numbers, the market and the regulator, not only the statute.",
+    },
+    {
+      name: "Clarity",
+      line: "Making complex legal matters easier to navigate.",
+      practice: "Every opinion ends with what it means for you and what to do next, in plain language.",
+    },
+    {
+      name: "Integrity",
+      line: "Building trust through responsibility and professionalism.",
+      practice: "We say when something can't be done, and we say it early.",
+    },
+    {
+      name: "Forward thinking",
+      line: "Anticipating challenges and supporting long-term growth.",
+      practice: "We look past the signing to the licence renewal, the next round and the exit.",
+    },
+  ],
+  cities: [
+    {
+      city: "Addis Ababa",
+      coords: "09.03° N · 38.74° E",
+      role: "Head office",
+      leads: "Ethiopian law, market entry, licensing and the regulators.",
+    },
+    {
+      city: "Johannesburg",
+      coords: "26.20° S · 28.04° E",
+      role: "South Africa office",
+      leads: "Regional investors, finance and deals heading into Ethiopia.",
+    },
+  ],
+  /** Real geography: great-circle distance between the two cities, and EAT (UTC+3) against SAST (UTC+2) */
+  facts: [
+    { value: "4,085 km", label: "between the two offices" },
+    { value: "1 hour", label: "apart, East Africa and South Africa time" },
+    { value: "1 partner", label: "leads each matter, wherever it sits" },
+  ],
+  contrasts: [
+    { instead: "A memo listing every possible risk", kora: "The risks that matter, in order, with what to do about each" },
+    { instead: "Legal language you have to translate", kora: "Plain language your board can act on" },
+    { instead: "A different lawyer on every call", kora: "One partner who knows the file from the first conversation" },
+    { instead: "Advice once the decision is made", kora: "Counsel while the decision is still being shaped" },
+  ],
+};

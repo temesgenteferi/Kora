@@ -91,3 +91,19 @@ Home already has: photo-opening hero, text-flow statement, audience cards, green
 4. Often paired with · Paper · O&G related issues: two large links to related practices + link to all areas
 
 No photo, headline or statement repeats across pages.
+
+## About (2026-12-18): the firm behind the decisions, deeper than Home, no Home sections repeated
+
+Home's section types, none of which come back here: centred hero with opening photo, text-flow statement, audience cards, numbered practice list, process tabs, team slider, insight banner, office photo cards, FAQ, closing band.
+
+References studied live: O&G About (label + big serif statement, split text and photo, "Three offices. One O&G."), Quinn About (two-line typographic H1, "What drives us" values row).
+
+| # | Section | Ground | Job (one line) | Ref | Content | Component / motion | Photo |
+|---|---|---|---|---|---|---|---|
+| 1 | **Essence hero** | Paper | Say what KORA stands for | Quinn H1, brand essence | Label "About KORA". H1 "Clarity / in complexity." Lede: the positioning (strategic legal partner, beyond traditional legal services). Under it, a full-width line that starts tangled and runs out straight: the essence drawn | New: SVG line draws on load (1.6s), static under reduced motion | none |
+| 2 | **Pillars** | Paper, panels on Stone | Show the four things the firm is built on | Quinn "What drives us" | Expertise, Clarity, Integrity, Forward thinking (brief §6), each with a line and "In practice" | New: horizontal accordion, the open panel widens and shows its text; click, hover or arrow keys; stacked list on phones | none |
+| 3 | **Corridor** | Green | Show one firm across two markets | O&G "Three offices. One O&G." | "Two cities. One file." Line between Addis Ababa (09.03° N) and Johannesburg (26.20° S), what each office leads, and three facts: 4,085 km apart, one hour apart, one partner per matter | New: coordinate line diagram, draws in on entry | none |
+| 4 | **Working with us** | Paper | Say what it feels like to work with KORA | O&G "Working with O&G" | "Instead of / With KORA": four rows (every risk → the ones that matter; jargon → plain language; a new lawyer each call → one partner; advice after → counsel while it's shaped) | New: two-column comparison rows, right column brightens in view | none |
+| 5 | **CTA card** | Paper | The page's one action | shared CtaCard | "See what clarity looks like / on your own matter." | CtaCard, joined | shared CTA photo |
+
+Nav: header "Approach" becomes "About" (How we work stays reachable from the menu and footer). Footer Firm column gets About.

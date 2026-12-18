@@ -19,6 +19,7 @@ const practiceSlugs = ["corporate-commercial", "investment-market-entry", "banki
 /** Public pages, in sitemap order. Review pages (/system…) are left out and kept from search. */
 export const pages = [
   { path: "/", priority: 1, changeFrequency: "monthly" as const },
+  { path: "/about", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/practice", priority: 0.9, changeFrequency: "monthly" as const },
   ...practiceSlugs.map((slug) => ({ path: `/practice/${slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
   { path: "/contact", priority: 0.8, changeFrequency: "yearly" as const },

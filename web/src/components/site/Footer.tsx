@@ -30,6 +30,7 @@ export function Footer() {
           <div>
             <Label>Firm</Label>
             <ul>
+              <li><Link href="/about">About</Link></li>
               <li><Link href="/#approach">How we work</Link></li>
               <li><Link href="/#team">Team</Link></li>
               <li><Link href="/#insight">Insight</Link></li>

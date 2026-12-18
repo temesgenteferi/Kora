@@ -1,0 +1,560 @@
+/* About page: essence hero, pillars, two-city corridor, working-with-us contrasts. All values from tokens. */
+
+.wrap {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.section {
+  padding-block: var(--section-y);
+}
+/* Follows a section on the same ground: one gap, not two */
+.joined {
+  padding-top: 0;
+}
+.head {
+  display: grid;
+  gap: var(--head-gap);
+  justify-items: start;
+}
+/* The muted half starts its own line, so headings break where the sentence does */
+.head h2 > span {
+  display: block;
+}
+.headRow {
+  align-items: end;
+  row-gap: var(--space-24);
+}
+.headRow .head {
+  grid-column: 1 / span 9;
+}
+.headLede {
+  grid-column: 11 / -1;
+  max-width: 40ch;
+  font-size: var(--fs-body-l);
+  line-height: 1.5;
+  color: var(--ink-body);
+  text-wrap: pretty;
+}
+
+/* ---------- 1 · Essence hero ---------- */
+.hero {
+  padding-top: var(--hero-top);
+  padding-bottom: var(--section-y-s);
+}
+.heroGrid {
+  align-items: end;
+  row-gap: var(--space-32);
+}
+.heroHead {
+  grid-column: 1 / span 10;
+  display: grid;
+  gap: var(--head-gap);
+  justify-items: start;
+}
+.heroTitle {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-weight: 400;
+  font-size: clamp(56px, 30.6px + 6.77vw, 128px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.heroTitle > span {
+  display: block;
+  color: var(--tone);
+}
+/* Lede sits on the headline's last baseline */
+.heroLede {
+  grid-column: 11 / -1;
+  max-width: 34ch;
+  padding-bottom: 0.4em;
+  font-size: var(--fs-body-l);
+  line-height: 1.5;
+  color: var(--ink-body);
+  text-wrap: pretty;
+}
+
+.essence {
+  position: relative;
+  margin-top: var(--space-80);
+}
+/* One row: tangle (fixed proportions), straight run (stretches), end dot. The row is revealed left to right. */
+.essenceRow {
+  display: flex;
+  align-items: center;
+  clip-path: inset(-12px 100% -12px 0);
+  animation: draw 1.8s var(--ease-reveal) 0.3s forwards;
+}
+.essenceSvg {
+  flex: none;
+  width: clamp(150px, 92px + 15.5vw, 400px);
+  height: auto;
+  overflow: visible;
+}
+.essencePath {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Meets the path's end at its mid-height (y 60 of 120) */
+.essenceRun {
+  flex: 1;
+  height: 1.5px;
+  background: var(--ink);
+}
+.essenceDot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bullet);
+  transform: scale(0);
+  animation: pop 0.5s var(--ease-ui) 1.9s forwards;
+}
+.essenceEnds {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-16);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+@keyframes draw {
+  to {
+    clip-path: inset(-12px -12px -12px 0);
+  }
+}
+@keyframes pop {
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- 2 · Pillars (horizontal accordion) ---------- */
+.pillars {
+  display: flex;
+  gap: var(--gutter);
+  height: clamp(440px, 34vw, 520px);
+  margin: var(--head-space) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pillar {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-32);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  transition:
+    flex-grow 700ms var(--ease-reveal),
+    background-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui);
+}
+.pillar[data-open] {
+  flex-grow: 2.6;
+  background: var(--kora-green);
+  color: var(--kora-offwhite);
+}
+.pillarHead {
+  margin: 0;
+  font: inherit;
+  font-weight: 400;
+}
+.pillarBtn {
+  all: unset;
+  display: grid;
+  gap: var(--space-24);
+  width: 100%;
+  cursor: pointer;
+}
+.pillarBtn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+.pillarNum {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  color: var(--ink-muted);
+  transition: color var(--dur-ui) var(--ease-ui);
+}
+.pillar[data-open] .pillarNum {
+  color: #d6e0d2;
+}
+.pillarName {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-heading-1);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+/* Fixed measure so the text never reflows while the panel widens */
+.pillarBody {
+  width: 32ch;
+  display: grid;
+  gap: var(--space-24);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 300ms var(--ease-ui),
+    transform 300ms var(--ease-ui),
+    visibility 0s linear 300ms;
+}
+.pillar[data-open] .pillarBody {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 500ms var(--ease-ui) 350ms,
+    transform 500ms var(--ease-ui) 350ms,
+    visibility 0s linear 350ms;
+}
+.pillarLine {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-heading-3);
+  line-height: 1.3;
+}
+.pillarPractice {
+  display: grid;
+  gap: var(--space-8);
+  padding-top: var(--space-16);
+  border-top: var(--border) solid currentColor;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+.pillarTag {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.pillar[data-open] .pillarTag {
+  color: #d6e0d2;
+}
+
+/* ---------- 3 · Corridor ---------- */
+.route {
+  --dot: 12px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  margin-top: var(--head-space);
+}
+.node {
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+  align-content: start;
+  justify-items: start;
+}
+.node[data-side="end"] {
+  justify-items: end;
+  text-align: right;
+}
+.nodeDot {
+  width: var(--dot);
+  height: var(--dot);
+  margin-bottom: var(--space-24);
+  border-radius: 50%;
+  background: var(--kora-lime);
+  box-shadow: 0 0 0 6px rgb(245 255 221 / 0.18);
+}
+.coords {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.city {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-weight: 400;
+  font-size: var(--fs-display-m);
+  line-height: 1.1;
+  letter-spacing: var(--ls-display);
+  color: var(--ink);
+}
+.role {
+  margin-top: var(--space-8);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--kora-lime);
+}
+.leads {
+  max-width: 30ch;
+  font-size: var(--fs-body-l);
+  line-height: 1.5;
+  color: var(--ink-body);
+  text-wrap: pretty;
+}
+/* The line runs dot centre to dot centre and draws in on entry */
+.routeLine {
+  position: absolute;
+  top: calc(var(--dot) / 2);
+  left: var(--dot);
+  right: var(--dot);
+  height: 1px;
+  background: var(--line-strong);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease-reveal);
+}
+.routeTag {
+  position: absolute;
+  top: calc(var(--dot) / 2);
+  left: 50%;
+  padding: var(--space-4) var(--space-12);
+  border: var(--border) solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 500ms var(--ease-ui) 1.1s;
+}
+.route[data-in] .routeLine {
+  transform: none;
+}
+.route[data-in] .routeTag {
+  opacity: 1;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  margin: var(--space-80) 0 0;
+}
+.factItem {
+  display: grid;
+  gap: var(--space-8);
+  align-content: start;
+  padding-top: var(--space-24);
+  border-top: var(--border) solid var(--line);
+}
+.factValue {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-display-m);
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.factLabel {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* ---------- 4 · Contrasts ---------- */
+.contrasts {
+  --cols: minmax(0, 1fr) 48px minmax(0, 1.25fr);
+  margin-top: var(--head-space);
+}
+.contrastHead,
+.contrast {
+  display: grid;
+  grid-template-columns: var(--cols);
+  column-gap: var(--gutter);
+  align-items: center;
+}
+.contrastHead {
+  padding-bottom: var(--space-16);
+  border-bottom: var(--border) solid var(--line-strong);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.contrastHead span:last-child {
+  grid-column: 3;
+}
+.contrastList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contrast {
+  padding-block: var(--space-32);
+  border-bottom: var(--border) solid var(--line);
+}
+.instead {
+  font-size: var(--fs-body-l);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.contrastArrow {
+  width: 24px;
+  height: 24px;
+  color: var(--bullet);
+  justify-self: center;
+}
+.kora {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-heading-2);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1023px) {
+  .heroHead,
+  .heroLede,
+  .headRow .head,
+  .headLede {
+    grid-column: 1 / -1;
+  }
+  .heroLede {
+    padding-bottom: 0;
+  }
+}
+
+/* Pillars: stacked list, all open, below 900 */
+@media (max-width: 899px) {
+  .pillars {
+    flex-direction: column;
+    height: auto;
+  }
+  .pillar,
+  .pillar[data-open] {
+    flex: none;
+    gap: var(--space-32);
+    background: var(--surface-raised);
+    color: var(--ink);
+  }
+  .pillar[data-open] .pillarNum {
+    color: var(--ink-muted);
+  }
+  .pillarBtn {
+    cursor: default;
+  }
+  .pillarBody,
+  .pillar[data-open] .pillarBody {
+    width: auto;
+    max-width: 52ch;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .pillar[data-open] .pillarTag {
+    color: var(--ink-muted);
+  }
+  .pillarPractice {
+    border-top-color: var(--line-strong);
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+  .route {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-56);
+    padding-left: calc(var(--dot) + var(--space-24));
+  }
+  .node,
+  .node[data-side="end"] {
+    justify-items: start;
+    text-align: left;
+  }
+  .nodeDot {
+    position: absolute;
+    left: calc(-1 * (var(--dot) + var(--space-24)));
+    top: 2px;
+    margin: 0;
+  }
+  .routeLine,
+  .routeTag {
+    display: none;
+  }
+  /* Vertical line from the first dot down to the second */
+  .node[data-side="start"]::before {
+    content: "";
+    position: absolute;
+    left: calc(-1 * (var(--dot) + var(--space-24)) + var(--dot) / 2);
+    top: calc(var(--dot) + 2px + var(--space-8));
+    bottom: calc(-1 * var(--space-56) + var(--space-8));
+    width: 1px;
+    background: var(--line-strong);
+  }
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-24);
+    margin-top: var(--space-56);
+  }
+  .contrastHead {
+    display: none;
+  }
+  .contrast {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-12);
+    padding-block: var(--space-24);
+  }
+  .contrastArrow {
+    justify-self: start;
+    transform: rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .essenceRow {
+    animation: none;
+    clip-path: none;
+  }
+  .essenceDot {
+    animation: none;
+    transform: none;
+  }
+  .routeLine,
+  .routeTag {
+    transition: none;
+  }
+  .pillar,
+  .pillarBody {
+    transition: none;
+  }
+}
