@@ -217,6 +217,8 @@ export const offices = [
     role: "Head office",
     line: "Close to the decisions that shape Ethiopian business.",
     photo: "/img/p7-addis.webp",
+    // SAMPLE: the Offices hero tile. Stand-in crop until the prompt in studio/photo-prompts.md is run
+    heroPhoto: { src: "/img/offices-addis.webp", alt: "Two lawyers walking with coffee along a stone colonnade in Addis Ababa", focus: "55% 50%" },
     // SAMPLE: replace with KORA's real details
     address: "Bole Road, Bole Sub-City, Addis Ababa",
     phone: "+251 11 667 0000",
@@ -240,6 +242,8 @@ export const offices = [
     role: "South Africa office",
     line: "For clients working across the Ethiopia and South Africa corridor.",
     photo: "/img/p8-johannesburg.webp",
+    // SAMPLE: the Offices hero tile. Stand-in crop until the prompt in studio/photo-prompts.md is run
+    heroPhoto: { src: "/img/offices-johannesburg.webp", alt: "Lawyers reviewing a document on a tablet in a Johannesburg office", focus: "50% 50%" },
     // SAMPLE: replace with KORA's real details
     address: "Rivonia Road, Sandton, Johannesburg",
     phone: "+27 11 783 0000",
@@ -262,6 +266,7 @@ export const officeHref = (o: { id: string }) => `/offices/${o.id}`;
 
 /** SAMPLE: routing guidance for /offices, to confirm with KORA */
 export const officesPage = {
+  lede: "Two offices one hour apart, working as one firm. Start with either; the partner who leads your matter may sit in the other.",
   route: [
     { when: "Your business operates in Ethiopia", office: "addis-ababa", d: "The head office leads company, contract and employment work for businesses already operating in Ethiopia." },
     { when: "You are a South African company looking at Ethiopia", office: "johannesburg", d: "Start in your own time zone. A partner in Addis Ababa joins the same file for the Ethiopian side." },

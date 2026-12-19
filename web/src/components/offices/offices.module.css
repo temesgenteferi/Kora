@@ -48,57 +48,6 @@
   transition: transform var(--dur-ui) var(--ease-ui);
 }
 
-/* ---------- Hero: two cities, live ---------- */
-.hero {
-  padding-top: var(--hero-top);
-  padding-bottom: var(--section-y-s);
-}
-.title {
-  margin: var(--head-gap) 0 0;
-  font-family: var(--font-serif);
-  font-variation-settings: var(--serif-cut);
-  font-weight: 400;
-  font-size: clamp(48px, 18px + 6.4vw, 128px);
-  line-height: 1;
-  letter-spacing: -0.035em;
-  color: var(--ink);
-}
-.title > span {
-  display: block;
-  color: var(--tone);
-}
-.cities {
-  margin: var(--space-80) 0 0;
-  padding: 0;
-  list-style: none;
-  row-gap: var(--space-40);
-}
-.cities > li {
-  grid-column: span 8;
-}
-.city {
-  display: grid;
-  gap: var(--space-24);
-  justify-items: start;
-  padding-top: var(--space-32);
-  border-top: var(--border) solid var(--line-strong);
-}
-.cityName {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-variation-settings: var(--serif-cut);
-  font-weight: 400;
-  font-size: var(--fs-heading-1);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-.cityLine {
-  max-width: 40ch;
-  margin: 0;
-  color: var(--ink-body);
-  text-wrap: pretty;
-}
 .cityLink {
   display: inline-flex;
   align-items: center;
@@ -165,114 +114,6 @@
 .status[data-open="true"] .dot {
   background: var(--bullet);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--bullet) 18%, transparent);
-}
-
-/* ---------- Hours bar ---------- */
-.bars {
-  display: grid;
-  gap: var(--space-16);
-}
-.scale {
-  position: relative;
-  height: var(--space-24);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--fs-label);
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-muted);
-}
-.scale li {
-  position: absolute;
-  top: 0;
-  transform: translateX(-50%);
-}
-/* End ticks sit inside the content edges */
-.scale li:first-child {
-  transform: none;
-}
-.scale li:last-child {
-  transform: translateX(-100%);
-}
-.track {
-  position: relative;
-  display: grid;
-  gap: var(--space-32);
-  padding-block: var(--space-24);
-  border-block: var(--border) solid var(--line);
-}
-.overlap {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: var(--surface-raised);
-}
-.row {
-  position: relative;
-  display: grid;
-  gap: var(--space-12);
-}
-.rowLabel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-4) var(--space-12);
-  margin: 0;
-  font-weight: 500;
-  color: var(--ink);
-}
-.rowLabel span {
-  font-size: var(--fs-small);
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-muted);
-}
-.lane {
-  position: relative;
-  height: var(--space-16);
-}
-.bar {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: var(--action);
-  border-radius: var(--radius-sm);
-}
-.now {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 0;
-  border-left: var(--border) solid var(--ink);
-}
-.now span {
-  position: absolute;
-  top: calc(-1 * var(--space-24));
-  left: 0;
-  transform: translateX(-50%);
-  padding-inline: var(--space-4);
-  background: var(--surface);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--ink);
-}
-.scaleNote {
-  margin: 0;
-  font-size: var(--fs-small);
-  color: var(--ink-muted);
-}
-.overlapKey {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-}
-.overlapKey::before {
-  content: "";
-  width: var(--space-16);
-  height: var(--space-16);
-  background: var(--surface-raised);
 }
 
 /* ---------- Which office (dark) ---------- */
@@ -434,12 +275,6 @@
   }
 }
 @media (max-width: 767px) {
-  .cities > li {
-    grid-column: 1 / -1;
-  }
-  .scale li:nth-child(even) {
-    display: none;
-  }
   .otherTime {
     grid-column: 1 / span 6;
   }
