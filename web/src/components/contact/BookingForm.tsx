@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Button } from "../Button";
 import { offices, practices } from "@/lib/content";
@@ -139,7 +140,12 @@ export function BookingForm() {
 
       <label className={s.consent}>
         <input type="checkbox" name="consent" aria-invalid={!!errors.consent} aria-describedby={describe("consent")} />
-        <span>KORA may contact me about this request. Nothing I send here creates a lawyer-client relationship until we agree one in writing.</span>
+        <span>KORA may contact me about this request. Nothing I send here creates a lawyer-client relationship until we agree one in writing. See the{" "}
+          <Link href="/privacy" className={s.consentLink}>
+            privacy notice
+          </Link>
+          .
+        </span>
       </label>
       {err("consent")}
 

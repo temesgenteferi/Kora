@@ -54,6 +54,10 @@ export function Footer() {
         <div className={s.legal}>
           <p>© {new Date().getFullYear()} KORA Legal &amp; Advisory</p>
           <p>Information on this site is general guidance, not legal advice for your matter.</p>
+          <ul className={s.legalLinks}>
+            <li><Link href="/privacy">Privacy</Link></li>
+            <li><Link href="/terms">Terms</Link></li>
+          </ul>
         </div>
       </div>
     </footer>
