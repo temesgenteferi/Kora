@@ -1,0 +1,156 @@
+/* About · Why now: a large year holds still on warm black while the five reforms scroll past. Every value from tokens. */
+.link {
+  justify-self: start;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- Sticky year and list ---------- */
+.stickyBody {
+  margin-top: var(--head-space);
+  align-items: start;
+}
+.stickyAside {
+  grid-column: 1 / span 7;
+  position: sticky;
+  top: calc(50vh - 160px);
+  display: grid;
+  gap: var(--space-16);
+}
+.bigYear {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-weight: 400;
+  font-size: clamp(120px, 40px + 11vw, 240px);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  animation: yearIn 0.6s var(--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
+}
+@keyframes yearIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.counter {
+  margin: 0;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  color: var(--ink-muted);
+}
+.progress {
+  width: min(100%, 320px);
+  height: 2px;
+  background: var(--line);
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+.stickyList {
+  grid-column: 9 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stickyRow {
+  display: grid;
+  gap: var(--space-12);
+  padding-block: var(--space-56);
+  border-top: var(--border) solid var(--line);
+}
+.stickyRow:last-child {
+  border-bottom: var(--border) solid var(--line);
+}
+.rowYear {
+  display: none;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  color: var(--ink-muted);
+}
+.rowTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-heading-1);
+  line-height: 1.12;
+  color: var(--ink-muted);
+  transition: color 0.4s ease;
+  text-wrap: balance;
+}
+.stickyRow[data-on] .rowTitle {
+  color: var(--ink);
+}
+.rowLine {
+  max-width: 46ch;
+  margin: 0 0 var(--space-12);
+  font-size: var(--fs-body-l);
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+/* Headline in three lines; the lede moves onto the list's edge (column 9) and starts on the headline's cap line */
+.headThree.headThree {
+  align-items: start;
+}
+.headThree.headThree > :first-child {
+  grid-column: 1 / span 6;
+}
+.ledeLeft.ledeLeft {
+  grid-column: 9 / -1;
+  /* Top of the lede sits on the headline's cap line: label line + gap + (serif cap offset − sans cap offset), measured per font */
+  padding-top: calc(var(--fs-label) * 1.4 + var(--head-gap) + var(--fs-display-m) * 0.2466 - var(--fs-body-l) * 0.35);
+}
+
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1023px) {
+  .stickyAside {
+    display: none;
+  }
+  .stickyList,
+  .headThree.headThree > :first-child,
+  .ledeLeft.ledeLeft {
+    grid-column: 1 / -1;
+  }
+  .ledeLeft.ledeLeft {
+    padding-top: 0;
+  }
+  .rowYear {
+    display: block;
+  }
+  .rowTitle {
+    color: var(--ink);
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+  .stickyRow {
+    padding-block: var(--space-40);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bigYear {
+    animation: none;
+  }
+  .rowTitle {
+    transition: none;
+  }
+}

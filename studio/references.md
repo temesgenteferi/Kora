@@ -125,3 +125,9 @@ Two layouts: desktop (≥ ~768, 16 cols) and phone (8 cols). Between them the pa
 - Type proportions above, set in Newsreader (display/serif roles) and Geist (sans roles), labels in Geist Mono instead of tracked caps sans — the brand label style.
 - Radius 4 / 0, with the 64px hero clip opening to 0.
 - Fixed 80px header, clip-path panels, Lenis smooth scroll, hero clip-open, text-flow reveal, the same easing pair.
+
+## Saved patterns (built, reviewed, not used yet)
+
+| Pattern | Files | What it does | Good for | Notes |
+|---|---|---|---|---|
+| **Horizontal track** (2026-12-19) | `studio/patterns/horizontal-track/Track.tsx`, `track.module.css` | The section pins while scrolling down slides a row of large cards sideways; each card has a kicker ("01 / 05"), a big figure or year, a serif title, one line and a link. Tablet and phone fall back to a swipe row with snap; reduced motion gets the swipe row too. | Timelines, case studies, a process with 4–8 steps, insights rail | Was option B for About "Why now" (green). Don't place it next to another section on the same ground. Pinned height = viewport + track overflow, so travel ends exactly when it unpins. QA flags the off-screen cards as "over": expected. |

@@ -1,4 +1,4 @@
-/* About: type-led hero, Why now timeline, Leadership rows. Every value from tokens. */
+/* About: type-led hero and Leadership rows. Every value from tokens. */
 /* ---------- 1 · Type-led hero ---------- */
 .oneLine {
   margin: var(--head-gap) 0 0;
@@ -52,53 +52,6 @@
   justify-self: end;
 }
 
-/* ---------- 3 · Why now timeline ---------- */
-.timeline {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--gutter);
-  margin: var(--head-space) 0 0;
-  padding: 0;
-  list-style: none;
-  background: linear-gradient(var(--line-strong), var(--line-strong)) 0 calc(var(--fs-display-m) * 1.05 + var(--space-24) + 4px) / 100% 1px
-    no-repeat;
-}
-.step {
-  display: grid;
-  grid-template-rows: auto auto auto 1fr auto;
-  align-content: start;
-}
-.stepYear {
-  font-family: var(--font-serif);
-  font-variation-settings: var(--serif-cut);
-  font-size: var(--fs-display-m);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-.stepDot {
-  width: 9px;
-  height: 9px;
-  margin: var(--space-24) 0 var(--space-24);
-  border-radius: 50%;
-  background: var(--kora-green);
-}
-.stepTitle {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-variation-settings: var(--serif-cut);
-  font-size: var(--fs-heading-3);
-  line-height: 1.25;
-  color: var(--ink);
-  text-wrap: balance;
-}
-.stepLine {
-  margin: var(--space-12) 0 var(--space-24);
-  font-size: var(--fs-small);
-  line-height: 1.55;
-  color: var(--ink-body);
-}
-.stepLink,
 .personLink {
   font-size: var(--fs-small);
   font-weight: 500;
@@ -108,7 +61,6 @@
   text-underline-offset: 4px;
   transition: text-decoration-color 0.2s ease;
 }
-.stepLink:hover,
 .personLink:hover {
   text-decoration-color: currentColor;
 }
@@ -173,21 +125,6 @@
     grid-column: 11 / -1;
     align-self: end;
   }
-  .timeline {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: var(--space-56);
-    background: none;
-  }
-  .step {
-    padding-top: var(--space-24);
-    border-top: var(--border) solid var(--line-strong);
-  }
-  .stepDot {
-    display: none;
-  }
-  .stepTitle {
-    margin-top: var(--space-16);
-  }
   .personName {
     grid-column: 1 / span 8;
   }
@@ -217,10 +154,6 @@
   .factsCta {
     grid-column: 1 / -1;
     justify-self: start;
-  }
-  .timeline {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-40);
   }
   .personName,
   .personRole,
