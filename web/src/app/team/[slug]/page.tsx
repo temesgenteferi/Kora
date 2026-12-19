@@ -175,9 +175,9 @@ export default async function PartnerPage({ params }: Params) {
           text={`Tell us what you are deciding. ${p.first} replies within one working day, before anything is signed.`}
           photo={{
             src: "/img/team-cta.webp",
-            alt: "A partner listening across a meeting table in a warm, wood-panelled room",
-            focus: "30% 40%",
-            focusPhone: "30% 40%",
+            alt: "A partner listening across a polished meeting table, afternoon light on the wall behind her",
+            focus: "64% 45%",
+            focusPhone: "64% 40%",
           }}
           flip
         />

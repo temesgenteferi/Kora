@@ -125,9 +125,9 @@ export default function OfficesPage() {
           text="Book a consultation and say which office suits you. We reply within one working day and set the meeting in person or online."
           photo={{
             src: "/img/offices-cta.webp",
-            alt: "Three people in suits crossing a sunlit stone lobby, seen from above",
-            focus: "50% 50%",
-            focusPhone: "50% 50%",
+            alt: "A partner greeting a client at the door of a wood-panelled reception, sunlight across the stone floor",
+            focus: "38% 50%",
+            focusPhone: "36% 45%",
           }}
         />
       </main>

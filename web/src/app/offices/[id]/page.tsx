@@ -205,9 +205,9 @@ export default async function OfficePage({ params }: Params) {
           text={`Book a consultation at the ${o.city} office, in person or online. We reply within one working day.`}
           photo={{
             src: "/img/offices-cta.webp",
-            alt: "Three people in suits crossing a sunlit stone lobby, seen from above",
-            focus: "50% 50%",
-            focusPhone: "50% 50%",
+            alt: "A partner greeting a client at the door of a wood-panelled reception, sunlight across the stone floor",
+            focus: "38% 50%",
+            focusPhone: "36% 45%",
           }}
           flip
         />
