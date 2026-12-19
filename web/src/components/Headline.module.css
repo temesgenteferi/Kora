@@ -1,5 +1,6 @@
+/* Defaults at zero specificity (:where), so a caller's className always wins, whatever order production CSS loads in */
 /* Every heading: Source Serif 4 regular, upright, fixed at the text optical size (round 3, option 2) */
-.h {
+:where(.h) {
   color: var(--ink);
   font-family: var(--font-serif);
   font-weight: 400;
@@ -7,25 +8,21 @@
   text-wrap: balance;
 }
 
-.display-xl,
-.display-l,
-.display-m {
+:where(.display-xl, .display-l, .display-m) {
   line-height: var(--lh-display);
   letter-spacing: var(--ls-display);
 }
-.display-xl { font-size: var(--fs-display-xl); }
-.display-l { font-size: var(--fs-display-l); }
-.display-m { font-size: var(--fs-display-m); line-height: 1.16; }
+:where(.display-xl) { font-size: var(--fs-display-xl); }
+:where(.display-l) { font-size: var(--fs-display-l); }
+:where(.display-m) { font-size: var(--fs-display-m); line-height: 1.16; }
 
-.heading-1,
-.heading-2,
-.heading-3 {
+:where(.heading-1, .heading-2, .heading-3) {
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-heading);
 }
-.heading-1 { font-size: var(--fs-heading-1); }
-.heading-2 { font-size: var(--fs-heading-2); }
-.heading-3 { font-size: var(--fs-heading-3); line-height: 1.25; letter-spacing: 0; }
+:where(.heading-1) { font-size: var(--fs-heading-1); }
+:where(.heading-2) { font-size: var(--fs-heading-2); }
+:where(.heading-3) { font-size: var(--fs-heading-3); line-height: 1.25; letter-spacing: 0; }
 
 /* The one accent: the end of the sentence drops to the muted tone */
 .tone {

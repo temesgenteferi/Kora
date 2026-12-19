@@ -1,4 +1,5 @@
-.logo {
+/* Defaults at zero specificity (:where), so a caller's className always wins, whatever order production CSS loads in */
+:where(.logo) {
   display: block;
   height: 24px;
   aspect-ratio: 464 / 103;

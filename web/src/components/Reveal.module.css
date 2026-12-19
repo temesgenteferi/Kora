@@ -1,16 +1,17 @@
-.reveal {
+/* Defaults at zero specificity (:where), so a caller's className always wins, whatever order production CSS loads in */
+:where(.reveal) {
   opacity: 0;
   transform: translateY(24px);
   transition:
     opacity var(--dur-reveal) var(--ease-reveal) var(--delay),
     transform var(--dur-reveal) var(--ease-reveal) var(--delay);
 }
-.reveal[data-in="true"] {
+:where(.reveal)[data-in="true"] {
   opacity: 1;
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  :where(.reveal) {
     opacity: 1;
     transform: none;
   }

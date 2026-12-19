@@ -1,4 +1,5 @@
-.label {
+/* Defaults at zero specificity (:where), so a caller's className always wins, whatever order production CSS loads in */
+:where(.label) {
   font-family: var(--font-sans);
   font-size: var(--fs-label);
   font-weight: 500;
