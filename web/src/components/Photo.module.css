@@ -1,17 +1,19 @@
-.photo {
+/* :where() keeps these defaults at zero specificity, so a slot class (position: absolute, a ratio, a height)
+   always wins, whatever order the stylesheets load in production */
+:where(.photo) {
   position: relative;
   display: block;
   overflow: hidden;
   background: var(--surface-raised);
 }
-.photo img {
+:where(.photo) img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: var(--focus);
 }
 @media (max-width: 767px) {
-  .photo img {
+  :where(.photo) img {
     object-position: var(--focus-phone);
   }
 }
