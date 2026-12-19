@@ -2,9 +2,9 @@
 
 Brand identity and website for KORA, a legal and advisory firm in Addis Ababa and Johannesburg.
 
-- `web/`: the site (Next.js, static export)
-- `studio/`: brief, brand rules, references, section plan and every design decision (`decisions.md`)
-- `Logos/`: the brand logo files, placed whole and never redrawn
+- `web/`: the site (Next.js, static export). The logo files the site uses are in `web/public/brand/`, placed whole and never redrawn.
+
+Working files (brief, design decisions, explorations, source photos) are kept privately and are not part of this repository.
 
 ## Run locally
 

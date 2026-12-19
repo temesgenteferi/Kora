@@ -1,12 +1,16 @@
 # KORA: what stays out of git (and so off the live site)
 
-# Stand-in photos: stock and social images used for local review only (studio/decisions.md)
+# Working files live in the private repo claude-studio (projects/kora/, skills/) and appear here through
+# folder links (junctions) and hard links. They are never committed to this public repo.
+/studio
+/Logos
+/assets
+/.claude/skills/
+/kora-directions.html
+
+# Stand-in photos and review screenshots of other sites (local review only)
 web/public/img/temp/
-# Review screenshots of other sites (mood board, type comparison)
 web/public/_review/
-studio/moodboard/
-# The user's direction images and source documents
-assets/Img/
 *.pdf
 
 # Build output and dependencies (web/.gitignore covers these too)
@@ -21,8 +25,6 @@ out/
 .DS_Store
 Thumbs.db
 
-# Not KORA material
-Logos/The Eye Clinic*
 
 # Wrangler local state
 .wrangler/
