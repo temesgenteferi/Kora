@@ -130,3 +130,24 @@ The deeper version of Home's portrait slider and About's partner rows; repeats n
 | 2 | **Profile** | Paper (joined) | Bio (serif lead + paragraph), "What {First} works on" (services of the practices they lead, ServiceRows); sticky "At a glance" aside: role, office, leads, email, Book |
 | 3 | **Other partners** | Paper (joined) | The other two partners as small portrait tiles linking to their profiles |
 | 4 | **CTA card** | Paper (joined) | "Start with the partner who will stay on it." with the shared Team photo |
+
+## Offices (`/offices`), added 2026-12-19
+
+The deeper version of Home's two office cards and Contact's detail list, repeating neither. No photos on the overview: each city's photo belongs to its own page.
+
+| # | Section | Ground | Content | Component |
+|---|---|---|---|---|
+| 1 | Hero | Light | "Two cities, *one working day.*" Two columns: role, city, **live local time + open/closed**, one line, link to the city page | LiveTime |
+| 2 | Working hours | Light | "Eight hours a day *both offices are open.*" Each office's hours as a bar on one shared day (Addis Ababa time), overlap shaded, a live "Now" line on weekdays | HoursBar |
+| 3 | Where to start | Warm black | "Which office *leads your file.*" Four situations → the office that leads them (SAMPLE routing) | Route rows |
+| 4 | CTA | Light | "Meet the partner on your file, *in either city.*" | CtaCard, `offices-cta.webp` (stand-in) |
+
+## Office page (`/offices/[id]`)
+
+| # | Section | Content |
+|---|---|---|
+| 1 | Hero | Crumbs, role, city (capped 112px so it stays one line), line, live time, "Book in {city}", city photo (P7/P8, its identity image, like a partner's portrait) |
+| 2 | The office | What it covers + how to visit (SAMPLE), practices led from here (derived from the partners based there); sticky Visit card: address + Open in Maps, hours, phone (plain text), email, Book |
+| 3 | Partners in {city} | Partner tiles |
+| 4 | The other office | One wide link band with its live time |
+| 5 | CTA | CtaCard, flipped |

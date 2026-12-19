@@ -222,6 +222,17 @@ export const offices = [
     phone: "+251 11 667 0000",
     email: `addis@${host}`,
     hours: "Monday to Friday, 8:30–17:30 EAT",
+    // Time zone and opening hours drive the live clocks and the hours bar on /offices
+    tz: "Africa/Addis_Ababa",
+    zone: "EAT",
+    utc: 3,
+    open: 8.5,
+    close: 17.5,
+    // SAMPLE: what the office covers, for design review
+    covers:
+      "The head office. Partners here lead company, contract and governance work and employment for businesses operating in Ethiopia, close to the regulators and registries those businesses deal with.",
+    visit:
+      "Meetings are by appointment, so the partner on your file is in the room. Tell us when you book if you would rather meet online.",
   },
   {
     id: "johannesburg",
@@ -234,14 +245,36 @@ export const offices = [
     phone: "+27 11 783 0000",
     email: `johannesburg@${host}`,
     hours: "Monday to Friday, 8:30–17:00 SAST",
+    tz: "Africa/Johannesburg",
+    zone: "SAST",
+    utc: 2,
+    open: 8.5,
+    close: 17,
+    // SAMPLE: what the office covers, for design review
+    covers:
+      "The South Africa office. Partners here lead market entry, finance, regulatory work and disputes for South African and international clients doing business in Ethiopia, in their own time zone.",
+    visit:
+      "Meetings are by appointment, in Sandton or online. The Addis Ababa office joins the same meeting when the Ethiopian side needs it.",
   },
 ] as const;
+export type Office = (typeof offices)[number];
+export const officeHref = (o: { id: string }) => `/offices/${o.id}`;
+
+/** SAMPLE: routing guidance for /offices, to confirm with KORA */
+export const officesPage = {
+  route: [
+    { when: "Your business operates in Ethiopia", office: "addis-ababa", d: "The head office leads company, contract and employment work for businesses already operating in Ethiopia." },
+    { when: "You are a South African company looking at Ethiopia", office: "johannesburg", d: "Start in your own time zone. A partner in Addis Ababa joins the same file for the Ethiopian side." },
+    { when: "You are an international investor or lender", office: "either", d: "Write to either office. The partner who leads the practice you need takes the file, wherever they sit." },
+    { when: "A partner or a deal has gone wrong", office: "johannesburg", d: "Disputes are led from Johannesburg, with the Addis Ababa office alongside for anything heard in Ethiopia." },
+  ],
+};
 
 export const navLinks = [
   { href: "/practice", label: "Practice" },
   { href: "/about", label: "About" },
   { href: "/team", label: "Team" },
-  { href: "/#offices", label: "Offices" },
+  { href: "/offices", label: "Offices" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
@@ -249,7 +282,7 @@ export const menuTiles = [
   { n: "01", href: "/practice", title: "Practice", line: "Six areas, one team." },
   { n: "02", href: "/#approach", title: "How we work", line: "From first call to follow-through." },
   { n: "03", href: "/team", title: "Team", line: "The people who read the detail." },
-  { n: "04", href: "/#offices", title: "Offices", line: "Addis Ababa and Johannesburg." },
+  { n: "04", href: "/offices", title: "Offices", line: "Addis Ababa and Johannesburg." },
 ] as const;
 
 /** SAMPLE: reply time and hours to confirm with KORA */

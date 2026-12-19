@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { Footer } from "@/components/site/Footer";
 import { Label } from "@/components/Label";
 import { Headline } from "@/components/Headline";
 import { BookingForm } from "@/components/contact/BookingForm";
-import { booking, offices } from "@/lib/content";
+import { booking, officeHref, offices } from "@/lib/content";
 import s from "./contact.module.css";
 
 export const metadata: Metadata = {
@@ -64,7 +65,9 @@ export default function Contact() {
             <div className={s.officeGrid}>
               {offices.map((o) => (
                 <article key={o.id} id={o.id} className={s.office}>
-                  <h3 className={s.city}>{o.city}</h3>
+                  <h3 className={s.city}>
+                    <Link href={officeHref(o)}>{o.city}</Link>
+                  </h3>
                   <p className={s.role}>{o.role}</p>
                   <dl className={s.details}>
                     <div><dt>Address</dt><dd>{o.address}</dd></div>

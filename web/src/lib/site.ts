@@ -17,6 +17,7 @@ export const site = {
 const practiceSlugs = ["corporate-commercial", "investment-market-entry", "banking-finance", "employment", "regulatory-compliance", "disputes"];
 
 /** Partner profile slugs; must match team in content.ts. */
+const officeSlugs = ["addis-ababa", "johannesburg"];
 const teamSlugs = ["dawit-alemu", "naledi-mokoena", "yonas-bekele"];
 
 /** Public pages, in sitemap order. Review pages (/system…) are left out and kept from search. */
@@ -27,5 +28,7 @@ export const pages = [
   ...practiceSlugs.map((slug) => ({ path: `/practice/${slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
   { path: "/team", priority: 0.8, changeFrequency: "monthly" as const },
   ...teamSlugs.map((slug) => ({ path: `/team/${slug}`, priority: 0.6, changeFrequency: "monthly" as const })),
+  { path: "/offices", priority: 0.7, changeFrequency: "monthly" as const },
+  ...officeSlugs.map((slug) => ({ path: `/offices/${slug}`, priority: 0.6, changeFrequency: "monthly" as const })),
   { path: "/contact", priority: 0.8, changeFrequency: "yearly" as const },
 ];

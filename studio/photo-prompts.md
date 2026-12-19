@@ -178,3 +178,9 @@ Whichever route: put the files in one folder and tell me where; I'll crop, set f
 Stand-in today: the boardroom photo from Home's approach section, so the Team page's closing card repeats a photo. Replace with:
 
 > Editorial photograph, warm late-afternoon light through tall windows, an Ethiopian woman partner in a dark tailored suit sitting at the end of a long wooden meeting table, leaning slightly forward and listening to someone just out of frame, a closed notebook and pen in front of her, shallow depth of field, calm and attentive, warm wood and off-white walls, muted natural colours, landscape 3:2, space on the right third for the subject, no text, no logos.
+
+## Offices CTA (`/img/offices-cta.webp`), needed 2026-12-19
+
+Stand-in: a square crop of 08 (three walking overhead), which also appears as a Practice tile. Replace with its own photo.
+
+Prompt: A warm, editorial photograph of a reception area in a modern African law office at late afternoon. A receptionist's stone desk in the foreground, out of focus; behind it, a lawyer in a dark suit greets a client at the door, hands about to meet. Warm wood panelling, sunlight in long stripes across a pale stone floor, a city just visible through tall windows. Quiet, unposed, documentary feel. Muted warm palette of wood, stone and warm black. No text, no logos. Square composition with the greeting slightly left of centre.
