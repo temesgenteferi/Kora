@@ -1,0 +1,286 @@
+/* Working hours: a ruled board. Every value from tokens. */
+
+.wrap {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+.section {
+  padding-block: var(--section-y);
+}
+.headRow {
+  align-items: end;
+  row-gap: var(--space-24);
+}
+.head {
+  grid-column: 1 / span 9;
+}
+.headText {
+  grid-column: 11 / -1;
+  max-width: 44ch;
+  margin: 0;
+  font-size: var(--fs-body-l);
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+.kicker {
+  display: block;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.sub {
+  display: block;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* ---------- Board ---------- */
+.board {
+  margin-top: var(--space-80);
+  border-top: var(--border) solid var(--line-strong);
+}
+.boardHead {
+  padding-block: var(--space-16);
+  border-bottom: var(--border) solid var(--line);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.row {
+  /* every cell starts below the kicker line, and its first line is one display-m tall, centred */
+  --lead: calc(var(--fs-label) * 1.4 + var(--space-8));
+  --line-h: var(--fs-display-m);
+  align-items: start;
+  row-gap: var(--space-16);
+  padding-block: var(--space-32);
+  border-bottom: var(--border) solid var(--line-strong);
+}
+.cCity {
+  grid-column: 1 / span 4;
+}
+.cTime {
+  grid-column: 5 / span 4;
+}
+.cStatus {
+  grid-column: 9 / span 4;
+}
+.row .cStatus {
+  display: flex;
+  align-items: center;
+  min-height: var(--line-h);
+  margin-top: var(--lead);
+}
+.boardHead .cStatus {
+  padding-top: 0;
+}
+.cHours {
+  grid-column: 13 / -1;
+}
+.boardHead .cHours {
+  text-align: right;
+}
+.cityCell {
+  display: grid;
+  gap: var(--space-8);
+}
+.city {
+  display: flex;
+  align-items: center;
+  min-height: var(--line-h);
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-heading-2);
+  line-height: 1.15;
+  color: var(--ink);
+}
+.timeCell {
+  display: grid;
+  gap: var(--space-8);
+  padding-top: var(--lead);
+}
+.time,
+.big {
+  font-family: var(--font-serif);
+  font-variation-settings: var(--serif-cut);
+  font-size: var(--fs-display-m);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.big {
+  display: block;
+  padding-top: var(--lead);
+}
+.zone {
+  margin-left: var(--space-8);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  color: var(--ink-muted);
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--fs-small);
+  color: var(--ink-body);
+}
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
+.status[data-open="true"] .dot {
+  background: var(--bullet);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--bullet) 18%, transparent);
+}
+.hoursCell {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-4);
+  padding-top: var(--lead);
+}
+.hours {
+  display: flex;
+  align-items: center;
+  min-height: var(--line-h);
+}
+.hours + .hours {
+  min-height: 0;
+}
+.hours {
+  font-size: var(--fs-body-l);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+/* Day strip: 06:00–20:00, ticks at 08, 12 and 16 */
+.strip {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: 8px;
+  margin-top: var(--space-12);
+  border-bottom: var(--border) solid var(--line);
+}
+.stripSpan {
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  background: var(--ink);
+}
+.strip[data-shared] .stripSpan {
+  height: 4px;
+  background: var(--action);
+}
+.stripTick {
+  position: absolute;
+  bottom: -1px;
+  width: 1px;
+  height: 6px;
+  background: var(--line-strong);
+}
+.stripNow {
+  position: absolute;
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--action);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+/* Shared row */
+.shared {
+  border-bottom-color: var(--ink);
+}
+.shared .city,
+.shared .big {
+  color: var(--action);
+}
+
+.note {
+  max-width: 64ch;
+  margin: var(--space-24) 0 0;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* ---------- Tablet: two columns per row ---------- */
+@media (max-width: 1023px) {
+  .head,
+  .headText {
+    grid-column: 1 / -1;
+  }
+  .boardHead {
+    display: none;
+  }
+  .cCity {
+    grid-column: 1 / span 8;
+  }
+  .cTime {
+    grid-column: 9 / -1;
+    justify-self: end;
+    text-align: right;
+  }
+  .timeCell {
+    justify-items: end;
+  }
+  .cStatus {
+    grid-column: 1 / span 8;
+  }
+  .row .cStatus {
+    margin-top: 0;
+  }
+  .cHours {
+    grid-column: 9 / -1;
+  }
+  .hoursCell {
+    padding-top: 0;
+  }
+  .hours {
+    min-height: 0;
+  }
+}
+
+/* ---------- Phone: one column ---------- */
+@media (max-width: 767px) {
+  .cCity,
+  .cTime,
+  .cStatus,
+  .cHours {
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-align: left;
+  }
+  .timeCell,
+  .hoursCell {
+    justify-items: start;
+  }
+  .timeCell,
+  .big {
+    padding-top: 0;
+  }
+  .row .cStatus {
+    min-height: 0;
+  }
+}

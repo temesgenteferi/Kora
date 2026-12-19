@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OfficesHours } from "@/components/offices/OfficesHours";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
@@ -9,8 +10,13 @@ import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Reveal";
 import { officeHref, offices, officesPage } from "@/lib/content";
 import { OfficesHero } from "@/components/offices/OfficesHero";
-import { OfficesHours } from "@/components/offices/OfficesHours";
 import s from "@/components/offices/offices.module.css";
+
+const Arrow = ({ className }: { className: string }) => (
+  <svg className={className} viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+  </svg>
+);
 
 export const metadata: Metadata = {
   title: "Offices",
@@ -19,16 +25,6 @@ export const metadata: Metadata = {
   openGraph: { url: "/offices", title: "Offices | KORA", description: "Two cities, one working day.", images: ["/og.png"] },
 };
 
-const Arrow = ({ className }: { className: string }) => (
-  <svg className={className} viewBox="0 0 16 16" aria-hidden="true">
-    <path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-  </svg>
-);
-
-/**
- * Offices. The deeper version of Home's two office cards and Contact's detail list, repeating neither:
- * each city as a photo window, both clocks and the shared working day (sand), which office leads your file (dark), then the CTA.
- */
 export default function OfficesPage() {
   return (
     <>
