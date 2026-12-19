@@ -1,6 +1,6 @@
 import { Label } from "@/components/Label";
 import { Headline } from "@/components/Headline";
-import { BoardStatus, BoardTime, DayStrip } from "./HoursBoard";
+import { BoardStatus, BoardTime } from "./HoursBoard";
 import { hhmm } from "./officeTime";
 import { offices } from "@/lib/content";
 import s from "./OfficesHours.module.css";
@@ -16,7 +16,7 @@ const district = (o: (typeof offices)[number]) => o.address.split(", ").slice(-2
 
 /**
  * Working hours as a ruled board: one row per office (role and district, live time and weekday, open or closed,
- * hours with a small day strip), then the hours both offices are open, and a note on public holidays.
+ * hours), then the hours both offices are open, and a note on public holidays.
  */
 export function OfficesHours() {
   return (
@@ -65,7 +65,6 @@ export function OfficesHours() {
                 <span className={s.hours}>
                   {hhmm(o.open)}–{hhmm(o.close)} {o.zone}
                 </span>
-                <DayStrip office={o} span={[o.open, o.close]} />
               </span>
             </div>
           ))}
@@ -87,7 +86,6 @@ export function OfficesHours() {
                   {hhmm(local(o)[0])}–{hhmm(local(o)[1])} {o.zone}
                 </span>
               ))}
-              <DayStrip office={offices[0]} span={local(offices[0])} shared />
             </span>
           </div>
         </div>
