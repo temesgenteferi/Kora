@@ -17,7 +17,7 @@ export const site = {
 const practiceSlugs = ["corporate-commercial", "investment-market-entry", "banking-finance", "employment", "regulatory-compliance", "disputes"];
 
 /** Partner profile slugs; must match team in content.ts. */
-const teamSlugs = ["dawit-alemu", "meron-tesfaye", "yonas-bekele"];
+const teamSlugs = ["dawit-alemu", "naledi-mokoena", "yonas-bekele"];
 
 /** Public pages, in sitemap order. Review pages (/system…) are left out and kept from search. */
 export const pages = [
