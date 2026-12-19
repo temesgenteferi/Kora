@@ -5,7 +5,8 @@ import { Label } from "../Label";
 import { Headline } from "../Headline";
 import { Photo } from "../Photo";
 import { BookButton } from "../site/BookButton";
-import { team } from "@/lib/content";
+import Link from "next/link";
+import { team, teamHref } from "@/lib/content";
 import s from "./Team.module.css";
 
 
@@ -53,7 +54,9 @@ export function Team() {
         {team.map((p) => (
           <li key={p.name} className={s.person}>
             <Photo src={p.photo} alt={`Portrait of ${p.name}, ${p.role}`} focus={p.focus} className={s.portrait} />
-            <p className={s.name}>{p.name}</p>
+            <p className={s.name}>
+              <Link href={teamHref(p)}>{p.name}</Link>
+            </p>
             <p className={s.role}>
               {p.role} · {p.practice}
             </p>

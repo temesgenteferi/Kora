@@ -32,7 +32,7 @@ export function Footer() {
             <ul>
               <li><Link href="/about">About</Link></li>
               <li><Link href="/#approach">How we work</Link></li>
-              <li><Link href="/#team">Team</Link></li>
+              <li><Link href="/team">Team</Link></li>
               <li><Link href="/#insight">Insight</Link></li>
               <li><Link href="/#faq">Questions</Link></li>
               <li><Link href="/contact">Contact</Link></li>

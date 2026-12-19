@@ -5,7 +5,8 @@ import { Label } from "@/components/Label";
 import { Headline } from "@/components/Headline";
 import { Photo } from "@/components/Photo";
 import { Button } from "@/components/Button";
-import { practices, team } from "@/lib/content";
+import Link from "next/link";
+import { practices, team, teamHref } from "@/lib/content";
 import a from "./about.module.css";
 import s from "./leadership.module.css";
 
@@ -44,7 +45,9 @@ export function Leadership() {
             {team.map((p, i) => (
               <li key={p.name} className={`${a.grid} ${s.row}`} data-on={on === i ? "" : undefined} onMouseEnter={() => setOn(i)}>
                 <span className={s.num}>{String(i + 1).padStart(2, "0")}</span>
-                <p className={s.name}>{p.name}</p>
+                <p className={s.name}>
+                  <Link href={teamHref(p)}>{p.name}</Link>
+                </p>
                 <p className={s.role}>{p.role}</p>
                 <a className={s.practice} href={`/practice/${slugOf(p.practice)}`}>
                   {p.practice}
@@ -72,7 +75,7 @@ export function Leadership() {
           </div>
         </div>
         <div className={s.more}>
-          <Button variant="text" href="/#team" arrow>
+          <Button variant="text" href="/team" arrow>
             Meet the team
           </Button>
         </div>

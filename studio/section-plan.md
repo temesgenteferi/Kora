@@ -109,3 +109,24 @@ References studied live: O&G About (label + big serif statement, split text and 
 | 5 | **CTA card** | Paper | The page's one action | shared CtaCard | "See what clarity looks like / on your own matter." | CtaCard, joined | shared CTA photo |
 
 Nav: header "Approach" becomes "About" (How we work stays reachable from the menu and footer). Footer Firm column gets About.
+
+## Team (`/team`), built 2026-12-19
+
+The deeper version of Home's portrait slider and About's partner rows; repeats neither.
+
+| # | Section | Ground | Job | Content | Photo |
+|---|---|---|---|---|---|
+| 1 | **Type hero** | Paper | Promise that every file has a named partner | Label "Team", H1 "Know who is on your file.", lede, facts (Partners; Offices), Book a consultation | none |
+| 2 | **Partner spreads** | Paper (joined) | Introduce each partner properly | One spread per partner, portrait and words alternating sides: number, role · office, name (links to profile), first bio paragraph, practices they lead, "{First}'s profile" | Team portraits (SAMPLE) |
+| 3 | **How a file is staffed** | Dark | Explain who does the work | Three steps: one partner leads; a small team does the work; the other office joins the file | none |
+| 4 | **Careers** | Sand | Invite lawyers to apply | H2 "Lawyers who write for the client.", what KORA looks for, careers email (SAMPLE) | none |
+| 5 | **CTA card** | Paper | Book a partner | "Start with the person who will stay on it." | team-cta.webp (stand-in, repeats Home's approach photo; prompt in photo-prompts.md) |
+
+## Partner profile (`/team/[slug]`), built 2026-12-19
+
+| # | Section | Ground | Content |
+|---|---|---|---|
+| 1 | **Portrait hero** | Paper | Breadcrumb "Team / 0n of 03", role · office, H1 name, line, "Book with {First}"; portrait on the right, top aligned with the breadcrumb |
+| 2 | **Profile** | Paper (joined) | Bio (serif lead + paragraph), "What {First} works on" (services of the practices they lead, ServiceRows); sticky "At a glance" aside: role, office, leads, email, Book |
+| 3 | **Other partners** | Paper (joined) | The other two partners as small portrait tiles linking to their profiles |
+| 4 | **CTA card** | Paper (joined) | "Start with the partner who will stay on it." with the shared Team photo |

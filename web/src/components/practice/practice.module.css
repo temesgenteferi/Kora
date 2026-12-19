@@ -498,6 +498,16 @@
   font-size: var(--fs-heading-3);
   line-height: 1.25;
 }
+a.factName {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a.factName:hover {
+  text-decoration-color: currentColor;
+}
 .factSub {
   font-size: var(--fs-small);
   color: var(--ink-muted);

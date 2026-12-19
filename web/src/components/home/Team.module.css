@@ -131,3 +131,15 @@
     display: none;
   }
 }
+
+.name a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: text-decoration-color 0.2s ease;
+}
+.name a:hover {
+  text-decoration-color: currentColor;
+}

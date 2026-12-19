@@ -11,7 +11,7 @@ import { Label } from "@/components/Label";
 import { Headline } from "@/components/Headline";
 import { ServiceRows } from "@/components/practice/ServiceRows";
 import { QuestionSlider } from "@/components/practice/QuestionSlider";
-import { offices, practices, practiceHref, team } from "@/lib/content";
+import { offices, practices, practiceHref, team, teamHref } from "@/lib/content";
 import s from "@/components/practice/practice.module.css";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -93,7 +93,9 @@ export default async function PracticePage({ params }: Params) {
                   <div>
                     <dt>Lead partner</dt>
                     <dd>
-                      <span className={s.factName}>{lead.name}</span>
+                      <Link href={teamHref(lead)} className={s.factName}>
+                        {lead.name}
+                      </Link>
                       <br />
                       <span className={s.factSub}>{lead.role}</span>
                     </dd>

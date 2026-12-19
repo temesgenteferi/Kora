@@ -172,3 +172,9 @@ Editorial documentary photograph, real camera, 50mm lens at f/2, natural window 
 3. **AI generation** for atmosphere slots (P1, P2, P6, and P7/P8 if needed), from the prompts above. Label them internally as generated; don't present any generated person as KORA staff or a client.
 
 Whichever route: put the files in one folder and tell me where; I'll crop, set focal points per breakpoint, export WebP and remove the stand-ins.
+
+## Team CTA (`/img/team-cta.webp`), needed 2026-12-19
+
+Stand-in today: the boardroom photo from Home's approach section, so the Team page's closing card repeats a photo. Replace with:
+
+> Editorial photograph, warm late-afternoon light through tall windows, an Ethiopian woman partner in a dark tailored suit sitting at the end of a long wooden meeting table, leaning slightly forward and listening to someone just out of frame, a closed notebook and pen in front of her, shallow depth of field, calm and attentive, warm wood and off-white walls, muted natural colours, landscape 3:2, space on the right third for the subject, no text, no logos.

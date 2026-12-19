@@ -240,6 +240,7 @@ export const offices = [
 export const navLinks = [
   { href: "/practice", label: "Practice" },
   { href: "/about", label: "About" },
+  { href: "/team", label: "Team" },
   { href: "/#offices", label: "Offices" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -247,7 +248,7 @@ export const navLinks = [
 export const menuTiles = [
   { n: "01", href: "/practice", title: "Practice", line: "Six areas, one team." },
   { n: "02", href: "/#approach", title: "How we work", line: "From first call to follow-through." },
-  { n: "03", href: "/#team", title: "Team", line: "The people who read the detail." },
+  { n: "03", href: "/team", title: "Team", line: "The people who read the detail." },
   { n: "04", href: "/#offices", title: "Offices", line: "Addis Ababa and Johannesburg." },
 ] as const;
 
@@ -258,12 +259,20 @@ export const booking = {
 };
 
 /**
- * SAMPLE: partner names and focus for design review. Portraits are generated stand-ins (tagged on the
+ * SAMPLE: partner names, offices, emails, bios and focus for design review. Bios describe the kind of work, never results. Portraits are generated stand-ins (tagged on the
  * page); real names and photos replace both before launch (brand rule 2).
  */
 export const team = [
   {
+    slug: "dawit-alemu",
     name: "Dawit Alemu",
+    first: "Dawit",
+    office: "Addis Ababa",
+    email: `dawit@${host}`,
+    bio: [
+      "Dawit leads KORA and its corporate and commercial practice. His work is the structure underneath a business: how it is owned, how decisions are made and what its contracts really commit it to.",
+      "He is usually brought in early, when a group is forming a company, taking on a partner or reorganising, and stays on the file through signing and the governance that follows.",
+    ],
     role: "Managing partner",
     practice: "Corporate & commercial",
     line: "Twenty years of company, contract and governance work for Ethiopian groups and their partners.",
@@ -271,7 +280,15 @@ export const team = [
     focus: "50% 35%",
   },
   {
+    slug: "meron-tesfaye",
     name: "Meron Tesfaye",
+    first: "Meron",
+    office: "Addis Ababa",
+    email: `meron@${host}`,
+    bio: [
+      "Meron advises investors and lenders coming into Ethiopia: which licence applies, how to structure the entry, and how money moves in and out under foreign exchange rules.",
+      "She also leads the firm's banking and regulatory work, so the questions a regulator or a bank will ask are settled before the investment is made.",
+    ],
     role: "Partner",
     practice: "Investment & market entry",
     line: "Guides investors through licensing, structure and foreign exchange before they commit.",
@@ -279,7 +296,15 @@ export const team = [
     focus: "50% 30%",
   },
   {
+    slug: "yonas-bekele",
     name: "Yonas Bekele",
+    first: "Yonas",
+    office: "Johannesburg",
+    email: `yonas@${host}`,
+    bio: [
+      "Yonas leads KORA's disputes work from Johannesburg, across Ethiopian and South African matters and the contracts that run between them.",
+      "His first step is to settle what can be settled early. When a matter has to go to arbitration or court, the file is prepared for it from the first letter.",
+    ],
     role: "Partner",
     practice: "Disputes",
     line: "Settles what he can early, and takes the rest to arbitration or court prepared.",
@@ -337,3 +362,18 @@ export const about = {
     { instead: "Advice once the decision is made", kora: "Counsel while the decision is still being shaped" },
   ],
 };
+
+export const teamHref = (p: { slug: string }) => `/team/${p.slug}`;
+
+/** Team page. SAMPLE: how a file is staffed and the careers note describe KORA's way of working; confirm with KORA. */
+export const teamPage = {
+  staffing: [
+    { t: "One partner leads", d: "The partner you meet at the first call runs the file and reviews every piece of advice before it reaches you." },
+    { t: "A small team does the work", d: "Lawyers from the same practice research and draft under that partner, so the people on your file know it." },
+    { t: "The other office joins the file", d: "When a matter crosses between Ethiopia and South Africa, a lawyer from the other office joins the same file." },
+  ],
+  careers: {
+    text: "We look for lawyers who explain the law plainly, read the commercial detail and take responsibility for a file. Send a short note and your CV, and tell us which office you would work from.",
+    email: `careers@${host}`,
+  },
+} as const;
