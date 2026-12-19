@@ -38,8 +38,8 @@
   font-family: var(--font-serif);
   font-variation-settings: var(--serif-cut);
   font-weight: 400;
-  /* Sized so the first line fills the page width (measured: ~11.1 × font size) */
-  font-size: clamp(44px, 8.6vw - 6px, 120px);
+  /* Phones unchanged (44–60px); desktop grows gently so the first line spans about two-thirds of the page (~88px at 1440) */
+  font-size: clamp(44px, 4.2vw + 28px, 96px);
   line-height: 1;
   letter-spacing: -0.035em;
   color: var(--ink);
