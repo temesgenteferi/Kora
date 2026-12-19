@@ -1,0 +1,60 @@
+/* About hero, "Zoom out". Every value from tokens; --p is scroll progress 0–1 through the stage. */
+.section {
+  padding-bottom: var(--section-y-s);
+}
+.stage {
+  --p: 0;
+  position: relative;
+  height: 200vh;
+}
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+}
+.head {
+  padding-top: var(--hero-top);
+  opacity: calc(var(--p) * 1.6 - 0.2);
+}
+.media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* From the full screen to a frame on the grid under the headline */
+  clip-path: inset(
+    calc(var(--p) * (var(--hero-top) + 18vw)) calc(var(--p) * var(--page-margin)) calc(var(--p) * var(--space-32))
+      calc(var(--p) * var(--page-margin)) round calc(var(--p) * var(--radius-sm))
+  );
+}
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(calc(1.15 - var(--p) * 0.15));
+  will-change: transform;
+}
+.facts.facts {
+  margin-top: var(--space-56);
+}
+
+@media (max-width: 767px) {
+  .media {
+    clip-path: inset(
+      calc(var(--p) * (var(--hero-top) + 40vw)) calc(var(--p) * var(--page-margin)) calc(var(--p) * var(--space-32))
+        calc(var(--p) * var(--page-margin)) round calc(var(--p) * var(--radius-sm))
+    );
+  }
+}
+
+/* Reduced motion: no pinning, the end state shows at once */
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    height: auto;
+  }
+  .pin {
+    position: relative;
+  }
+}
