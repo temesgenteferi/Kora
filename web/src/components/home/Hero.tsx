@@ -1,8 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { Label } from "../Label";
-import { Headline } from "../Headline";
 import { Button } from "../Button";
 import { Photo } from "../Photo";
 import { BookButton } from "../site/BookButton";
@@ -10,7 +8,8 @@ import { useScrollProgress } from "./useScrollProgress";
 import s from "./Hero.module.css";
 
 /**
- * 1 · Hero (O&G R1, Amperos R7 pill). Promise and main action, centred.
+ * 1 · Hero (O&G R1). Promise and main action, centred at page width: one eyebrow line with the offices,
+ * a two-line headline sized so its first line fills the page, the support line and the actions.
  * The photo below starts as an inset rounded frame and opens to full width over one screen of scroll.
  */
 export function Hero() {
@@ -21,12 +20,17 @@ export function Hero() {
   return (
     <section data-theme="light" data-ground="light" className={s.hero} aria-labelledby="hero-title">
       <div className={s.copy}>
-        <p className={s.pill}>
+        <p className={s.eyebrow}>
+          <span>Legal &amp; advisory</span>
           <span className={s.dot} aria-hidden="true" />
-          Addis Ababa · Johannesburg
+          <span>Addis Ababa · Johannesburg</span>
         </p>
-        <Label className={s.label}>Legal &amp; advisory</Label>
-        <Headline as="h1" id="hero-title" size="display-xl" lead="Legal insight" tone="for confident business decisions." className={s.title} />
+        <h1 id="hero-title" className={s.title}>
+          <span className={s.line}>
+            Legal insight <span className={s.tone}>for confident</span>
+          </span>{" "}
+          <span className={`${s.line} ${s.tone}`}>business decisions.</span>
+        </h1>
         <p className={s.support}>
           A strategic legal partner for businesses, corporations and investors, in Ethiopia, South Africa and across the borders between them.
         </p>
