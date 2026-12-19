@@ -45,47 +45,11 @@
   grid-column: 1 / span 10;
 }
 
-/* ---------- Hero (overview and profile) ---------- */
+/* ---------- Hero (profile; the overview hero is TeamHero.module.css) ---------- */
 .hero {
   padding-top: var(--hero-top);
   padding-bottom: var(--section-y-s);
 }
-.title {
-  margin: var(--head-gap) 0 0;
-  font-family: var(--font-serif);
-  font-variation-settings: var(--serif-cut);
-  font-weight: 400;
-  font-size: clamp(48px, 18px + 6.4vw, 128px);
-  line-height: 1;
-  letter-spacing: -0.035em;
-  color: var(--ink);
-}
-.title > span {
-  display: block;
-  color: var(--tone);
-}
-.factsRow {
-  align-items: start;
-  row-gap: var(--space-32);
-  margin-top: var(--space-80);
-  padding-top: var(--space-32);
-  border-top: var(--border) solid var(--line-strong);
-}
-.factsLede {
-  grid-column: 1 / span 7;
-  max-width: 44ch;
-  margin: 0;
-  font-size: var(--fs-body-l);
-  line-height: 1.5;
-  color: var(--ink-body);
-}
-.facts {
-  grid-column: 9 / span 5;
-  display: grid;
-  gap: var(--space-16);
-  margin: 0;
-}
-.facts dt,
 .glance dt,
 .leadsLabel,
 .kicker,
@@ -97,16 +61,6 @@
   text-transform: uppercase;
   color: var(--ink-muted);
 }
-.facts dd {
-  margin: var(--space-4) 0 0;
-  font-size: var(--fs-body-l);
-  color: var(--ink);
-}
-.factsCta {
-  grid-column: 14 / -1;
-  justify-self: end;
-}
-
 /* ---------- Partner spreads ---------- */
 .spreads {
   margin: 0;
@@ -485,16 +439,6 @@
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1023px) {
-  .factsLede {
-    grid-column: 1 / -1;
-  }
-  .facts {
-    grid-column: 1 / span 10;
-  }
-  .factsCta {
-    grid-column: 11 / -1;
-    align-self: end;
-  }
   .spreadPhoto,
   .flip .spreadPhoto {
     grid-column: 1 / span 7;
@@ -535,14 +479,6 @@
 
 /* ---------- Phone ---------- */
 @media (max-width: 767px) {
-  .factsRow {
-    margin-top: var(--space-56);
-  }
-  .facts,
-  .factsCta {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
   .spreads {
     gap: var(--space-80);
   }

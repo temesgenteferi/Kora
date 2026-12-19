@@ -400,6 +400,30 @@ export const teamHref = (p: { slug: string }) => `/team/${p.slug}`;
 
 /** Team page. SAMPLE: how a file is staffed and the careers note describe KORA's way of working; confirm with KORA. */
 export const teamPage = {
+  /** SAMPLE: three moments in a matter for the Team hero. Photos are stand-ins borrowed from other pages until the shoot (studio/photo-prompts.md). */
+  moments: [
+    {
+      key: "before",
+      photo: { src: "/img/team-before.webp", alt: "A partner greeting a client at the reception of a bright office", focus: "50% 45%" },
+      kicker: "Before you book",
+      title: "You know whose desk it lands on.",
+      text: "Your note goes to the partner who leads that practice, and they reply within one working day.",
+    },
+    {
+      key: "room",
+      photo: { src: "/img/team-room.webp", alt: "A partner listening across a dark wood boardroom table", focus: "45% 40%" },
+      kicker: "In the room",
+      title: "The partner who advises is the one who listens.",
+      text: "No hand-off after the first meeting. The person who hears the problem writes the answer.",
+    },
+    {
+      key: "after",
+      photo: { src: "/img/team-after.webp", alt: "A lawyer with a briefcase walking along a sunlit stone colonnade", focus: "55% 50%" },
+      kicker: "After signing",
+      title: "Still on the file when the next question comes.",
+      text: "A board change, a new licence, a dispute. You call the same person, not a switchboard.",
+    },
+  ],
   staffing: [
     { t: "One partner leads", d: "The partner you meet at the first call runs the file and reviews every piece of advice before it reaches you." },
     { t: "A small team does the work", d: "Lawyers from the same practice research and draft under that partner, so the people on your file know it." },
